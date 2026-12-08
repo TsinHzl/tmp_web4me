@@ -1,0 +1,113 @@
+public/templates/t02-sanxingdui-light.js
+  5335b8cd1fba26b1 1-65
+public/editor.html
+  5335b8cd1fba26b1 1-61
+deploy/env.example
+  5335b8cd1fba26b1 1-14
+public/editor/admin.js
+  5335b8cd1fba26b1 1-153
+openspec/config.yaml
+  5335b8cd1fba26b1 1-23
+server/store.js
+  5335b8cd1fba26b1 1-96
+.gitignore
+  5335b8cd1fba26b1 1-10
+public/templates/t03-exhibition-invite.js
+  5335b8cd1fba26b1 1-70
+deploy/template-studio.service
+  5335b8cd1fba26b1 1-23
+public/admin.html
+  5335b8cd1fba26b1 1-64
+public/index.html
+  5335b8cd1fba26b1 1-40
+README.md
+  5335b8cd1fba26b1 1-134
+deploy/nginx.conf
+  5335b8cd1fba26b1 1-32
+openspec/changes/archive/2026-12-08-add-template-studio/tasks.md
+  5335b8cd1fba26b1 1-53
+public/templates/t07-lecture.js
+  5335b8cd1fba26b1 1-74
+public/templates/t05-relic-profile.js
+  5335b8cd1fba26b1 1-66
+server/validate.js
+  5335b8cd1fba26b1 1-72
+server/templates.js
+  5335b8cd1fba26b1 1-89
+openspec/specs/submission-collection/spec.md
+  5335b8cd1fba26b1 1-91
+openspec/project.md
+  5335b8cd1fba26b1 1-38
+server/auth.js
+  5335b8cd1fba26b1 1-72
+public/templates/t01-sanxingdui-mask.js
+  5335b8cd1fba26b1 1-67
+public/templates/shared.js
+  5335b8cd1fba26b1 1-92
+public/templates/t04-event-signup.js
+  5335b8cd1fba26b1 1-70
+scripts/check-templates.js
+  5335b8cd1fba26b1 1-48
+server/static.js
+  5335b8cd1fba26b1 1-113
+public/templates/registry.js
+  5335b8cd1fba26b1 1-20
+package.json
+  5335b8cd1fba26b1 1-14
+openspec/changes/archive/2026-12-08-add-template-studio/specs/submission-collection/spec.md
+  5335b8cd1fba26b1 1-91
+openspec/changes/archive/2026-12-08-add-template-studio/specs/template-studio/spec.md
+  5335b8cd1fba26b1 1-95
+public/templates/t08-campus-culture.js
+  5335b8cd1fba26b1 1-71
+public/templates/t06-timeline.js
+  5335b8cd1fba26b1 1-76
+public/templates/t10-culture-generic.js
+  5335b8cd1fba26b1 1-71
+server/config.js
+  5335b8cd1fba26b1 1-35
+server/index.js
+  5335b8cd1fba26b1 1-192
+public/editor/image.js
+  5335b8cd1fba26b1 1-83
+server/login-guard.js
+  5335b8cd1fba26b1 1-46
+server/log.js
+  5335b8cd1fba26b1 1-13
+public/assets/editor.css
+  5335b8cd1fba26b1 1-91
+public/templates/t09-festival-poster.js
+  5335b8cd1fba26b1 1-67
+openspec/specs/template-studio/spec.md
+  5335b8cd1fba26b1 1-95
+openspec/changes/archive/2026-12-08-add-template-studio/proposal.md
+  5335b8cd1fba26b1 1-95
+public/editor/home.js
+  5335b8cd1fba26b1 1-92
+public/editor/editor.js
+  5335b8cd1fba26b1 1-244
+public/assets/base.css
+  5335b8cd1fba26b1 1-122
+public/assets/home.css
+  5335b8cd1fba26b1 1-126
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.20",
+  "base_commit_sha": "0591c7462d71f3c9610499f4c057ff247f269402",
+  "prompts": {
+    "5335b8cd1fba26b1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5b75a522-eca4-428a-9ac3-2993a8b08451",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "TsinHzl <tsinhzl@icloud.com>",
+      "messages": [],
+      "total_additions": 7636,
+      "total_deletions": 229,
+      "accepted_lines": 7407,
+      "overriden_lines": 0
+    }
+  }
+}

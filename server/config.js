@@ -13,7 +13,7 @@ export function loadConfig(env = process.env) {
     );
   }
 
-  const port = Number.parseInt(env.PORT ?? '3000', 10);
+  const port = Number.parseInt(env.PORT ?? '8888', 10);
   if (!Number.isInteger(port) || port <= 0 || port > 65535) {
     throw new Error(`PORT 不是合法端口：${env.PORT}`);
   }

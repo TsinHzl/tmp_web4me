@@ -15,13 +15,13 @@
 ADMIN_PASSWORD=你的口令 SESSION_SECRET=任意长随机串 node server/index.js
 ```
 
-打开 http://127.0.0.1:3000/ 即可使用；教师后台在 http://127.0.0.1:3000/admin.html。
+打开 http://127.0.0.1:8888/ 即可使用；教师后台在 http://127.0.0.1:8888/admin.html。
 
 可选环境变量：
 
 | 变量 | 默认值 | 说明 |
 |---|---|---|
-| `PORT` | `3000` | 监听端口 |
+| `PORT` | `8888` | 监听端口 |
 | `DATA_DIR` | `data/submissions` | 学生提交的落盘目录 |
 
 `ADMIN_PASSWORD` 与 `SESSION_SECRET` 缺一不可，缺失时服务会直接退出并说明原因。

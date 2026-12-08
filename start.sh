@@ -80,9 +80,15 @@ if [ ! -f "$ENV_FILE" ]; then
 # 由 start.sh 自动生成。修改后执行：sudo systemctl restart $SERVICE_NAME
 ADMIN_PASSWORD=$GENERATED_PASSWORD
 SESSION_SECRET=$GENERATED_SECRET
-PORT=3000
+PORT=8888
 DATA_DIR=data/submissions
 EOF
+fi
+
+# 已存在的 env 也要同步端口，否则改端口后重跑脚本不生效
+if [ "$FIRST_RUN" -eq 0 ] && ! grep -q '^PORT=8888$' "$ENV_FILE"; then
+  $SUDO sed -i 's/^PORT=.*/PORT=8888/' "$ENV_FILE"
+  warn "已将 $ENV_FILE 中的端口校正为 8888"
 fi
 $SUDO chown root:root "$ENV_FILE"
 $SUDO chmod 600 "$ENV_FILE"
@@ -110,10 +116,10 @@ fi
 $SUDO nginx -t
 $SUDO systemctl enable nginx >/dev/null 2>&1
 $SUDO systemctl reload nginx
-ok "Nginx 已反代到 127.0.0.1:3000"
+ok "Nginx 已反代到 127.0.0.1:8888"
 
 log "健康检查"
-curl -fsS --max-time 5 http://127.0.0.1:3000/api/templates >/dev/null || die "服务未在 3000 端口响应"
+curl -fsS --max-time 5 http://127.0.0.1:8888/api/templates >/dev/null || die "服务未在 8888 端口响应"
 curl -fsS --max-time 5 http://127.0.0.1/ -o /dev/null || warn "经 Nginx 访问失败，请检查 80 端口与防火墙"
 ok "服务已可访问"
 

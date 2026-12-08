@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模板工坊 · 选一个模板，开始做网页</title>
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/home.css">
+</head>
+<body class="home-body">
+<header class="home-hero">
+  <div class="home-hero-inner">
+    <p class="home-kicker">文化宣传网页制作</p>
+    <h1>选一个模板<br>换图换字，一键成页</h1>
+    <p class="home-lead">挑一个模板，把图片换成本地图片、把文字改成你的内容，导出成可以直接打开的网页文件。</p>
+    <div class="home-steps">
+      <span><b>1</b> 选模板</span>
+      <span><b>2</b> 换图换字</span>
+      <span><b>3</b> 导出网页</span>
+    </div>
+    <p class="home-admin"><a href="/admin.html">教师入口 · 查看学生提交</a></p>
+  </div>
+</header>
+
+<main class="home-main">
+  <div class="home-head">
+    <h2>全部模板</h2>
+    <span id="template-count" class="muted"></span>
+  </div>
+  <div id="error-box" class="home-error" hidden>
+    <p id="error-text"></p>
+    <button id="retry-btn" class="btn btn-primary" type="button">重试</button>
+  </div>
+  <div id="grid" class="grid" aria-busy="true"></div>
+  <p id="loading" class="muted">模板加载中…</p>
+</main>
+
+<script type="module" src="/editor/home.js"></script>
+</body>
+</html>

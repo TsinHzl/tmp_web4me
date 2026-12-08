@@ -1,0 +1,23 @@
+[Unit]
+Description=Template Studio - 课堂文化宣传网页模板工具
+After=network.target
+
+[Service]
+Type=simple
+User=template-studio
+Group=template-studio
+WorkingDirectory=/opt/template-studio
+EnvironmentFile=/etc/template-studio/env
+ExecStart=/usr/bin/node server/index.js
+Restart=on-failure
+RestartSec=3
+
+# 只写数据目录，其余文件系统保持只读
+ReadWritePaths=/opt/template-studio/data
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

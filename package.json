@@ -1,0 +1,14 @@
+{
+  "name": "template-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "课堂用文化宣传网页模板工具：选模板、换图换字、导出单文件 HTML",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "check": "node scripts/check-templates.js"
+  }
+}

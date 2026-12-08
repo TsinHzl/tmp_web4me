@@ -1,0 +1,10 @@
+node_modules/
+data/submissions/
+deploy/env
+.env
+.DS_Store
+*.log
+
+# 本地工具与测试产物，不随仓库分发
+.claude/
+.playwright-mcp/

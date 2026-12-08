@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>编辑模板 · 模板工坊</title>
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/editor.css">
+</head>
+<body class="editor-body">
+<header class="editor-bar">
+  <a class="brand" href="/">← 返回模板</a>
+  <span id="editor-template-name" class="editor-title">加载中…</span>
+  <div class="editor-actions">
+    <button id="reset-btn" class="btn btn-ghost" type="button">恢复默认</button>
+  </div>
+</header>
+
+<div id="editor-error" class="editor-error" hidden>
+  <p id="editor-error-text"></p>
+  <a class="btn btn-primary" href="/">回到模板列表</a>
+</div>
+
+<main id="editor-main" class="editor-main" hidden>
+  <aside class="editor-side">
+    <form id="fields-form" class="fields-form" autocomplete="off"></form>
+
+    <section class="export-block">
+      <h2 class="block-title">导出与提交</h2>
+
+      <button id="download-btn" class="btn btn-primary btn-block" type="button">下载网页文件</button>
+      <p class="hint">导出一个单独的 .html 文件，双击即可打开，也可以直接当作作业上交。</p>
+
+      <div class="submit-block">
+        <h3 class="block-subtitle">提交给老师（可选）</h3>
+        <label class="field">
+          <span class="field-label">姓名 <b class="req">*</b></span>
+          <input id="student-name" class="input" type="text" maxlength="40" placeholder="例如：张三">
+        </label>
+        <label class="field">
+          <span class="field-label">班级 <b class="req">*</b></span>
+          <input id="student-class" class="input" type="text" maxlength="40" placeholder="例如：高一(2)班">
+        </label>
+        <button id="submit-btn" class="btn btn-ghost btn-block" type="button">提交到服务器</button>
+        <p id="submit-status" class="status" role="status"></p>
+      </div>
+    </section>
+  </aside>
+
+  <section class="editor-preview">
+    <div class="preview-head">
+      <span class="muted" id="preview-hint">实时预览：右侧内容会随左侧填写即时更新</span>
+      <button id="fullscreen-btn" class="btn btn-ghost btn-sm" type="button">全屏预览</button>
+    </div>
+    <iframe id="preview" class="preview-frame" title="网页预览" sandbox="allow-same-origin"></iframe>
+  </section>
+</main>
+
+<script type="module" src="/editor/editor.js"></script>
+</body>
+</html>

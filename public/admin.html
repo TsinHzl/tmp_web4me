@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作品后台 · 模板工坊</title>
+<link rel="stylesheet" href="/assets/base.css">
+</head>
+<body class="admin-body">
+<header class="admin-bar">
+  <a class="brand" href="/">模板工坊</a>
+  <div class="admin-actions">
+    <span id="admin-status" class="muted">检查会话中…</span>
+    <button id="logout-btn" class="btn btn-ghost" hidden>退出</button>
+  </div>
+</header>
+
+<main class="admin-main">
+  <section id="login-view" class="panel" hidden>
+    <h1 class="panel-title">教师登录</h1>
+    <p class="muted">输入部署时设定的教师口令以查看学生提交。</p>
+    <form id="login-form" class="login-form">
+      <label class="field">
+        <span class="field-label">教师口令</span>
+        <input id="password" class="input" type="password" autocomplete="current-password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">登录</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="list-view" class="panel" hidden>
+    <h1 class="panel-title">学生作品</h1>
+    <p class="muted" id="count-hint"></p>
+    <div class="toolbar">
+      <button id="refresh-btn" class="btn btn-ghost">刷新列表</button>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>姓名</th>
+            <th>班级</th>
+            <th>模板</th>
+            <th>提交时间</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p id="empty-state" class="empty-state" hidden>还没有学生提交作品。</p>
+    <div id="preview-box" class="preview-box" hidden>
+      <div class="preview-head">
+        <span id="preview-title"></span>
+        <button id="preview-close" class="btn btn-ghost">关闭预览</button>
+      </div>
+      <iframe id="preview-frame" class="preview-frame" sandbox="allow-scripts" title="作品预览"></iframe>
+    </div>
+  </section>
+</main>
+<script type="module" src="/editor/admin.js"></script>
+</body>
+</html>

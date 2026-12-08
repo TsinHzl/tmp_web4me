@@ -1,0 +1,31 @@
+deploy/nginx.conf
+  5335b8cd1fba26b1 25
+server/config.js
+  5335b8cd1fba26b1 16
+start.sh
+  5335b8cd1fba26b1 83,87-91,119,122
+deploy/env.example
+  5335b8cd1fba26b1 10-11
+README.md
+  5335b8cd1fba26b1 18,24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.20",
+  "base_commit_sha": "555e95a548eab8fe99cba7e3793447a4d8317172",
+  "prompts": {
+    "5335b8cd1fba26b1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5b75a522-eca4-428a-9ac3-2993a8b08451",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "TsinHzl <tsinhzl@icloud.com>",
+      "messages": [],
+      "total_additions": 15,
+      "total_deletions": 9,
+      "accepted_lines": 3533,
+      "overriden_lines": 0
+    }
+  }
+}

@@ -1,0 +1,41 @@
+public/assets/editor.css
+  5335b8cd1fba26b1 68-69,73-113
+public/editor/editor.js
+  5335b8cd1fba26b1 25,29-34,38-42,45-49,72,77-79,165-280
+scripts/check-templates.js
+  5335b8cd1fba26b1 7,18-19,32-58
+README.md
+  5335b8cd1fba26b1 5-6,116,128
+server/templates.js
+  5335b8cd1fba26b1 49-51,53-58,81-84
+public/templates/t12-exhibition-site.js
+  5335b8cd1fba26b1 1-94
+public/templates/registry.js
+  5335b8cd1fba26b1 11-12,18
+public/editor/home.js
+  5335b8cd1fba26b1 16-18,20-21,30-33
+public/templates/t11-sanxingdui-site.js
+  5335b8cd1fba26b1 1-122
+public/templates/shared.js
+  5335b8cd1fba26b1 42-90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.20",
+  "base_commit_sha": "16030ca8ed165c163b039bf36ad361b81a163999",
+  "prompts": {
+    "5335b8cd1fba26b1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5b75a522-eca4-428a-9ac3-2993a8b08451",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "TsinHzl <tsinhzl@icloud.com>",
+      "messages": [],
+      "total_additions": 509,
+      "total_deletions": 25,
+      "accepted_lines": 4025,
+      "overriden_lines": 0
+    }
+  }
+}

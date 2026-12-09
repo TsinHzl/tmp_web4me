@@ -39,6 +39,55 @@ export function fieldDefault(fields, id) {
   return fields.find((field) => field.id === id)?.default ?? '';
 }
 
+/**
+ * 图库：接收 data URL 数组，输出等宽网格。空数组时给出一个占位格，
+ * 提示学生去右侧添加图片；有图时按添加顺序排列。
+ */
+export function imageList(sources, { alt = '', className = 'gallery', tone = 'bronze', ratio = '4 / 3', columns = 3 } = {}) {
+  const list = Array.isArray(sources) ? sources.filter((src) => typeof src === 'string' && src.startsWith('data:image/')) : [];
+  const items = list
+    .map((src, index) => `<figure class="${className}-item">${imageSlot(src, { alt: `${alt} ${index + 1}`, className: 'img-slot', tone, ratio })}</figure>`)
+    .join('');
+  const placeholder = `<div class="${className}-empty"><span>还没有图片，在右侧点「添加图片」</span></div>`;
+  return `<div class="${className}" style="--gallery-columns:${columns}">${items || placeholder}</div>`;
+}
+
+/** 多页站点共用的样式：纯 CSS :target 切换，预览与导出行为一致。 */
+export const PAGE_CSS = `
+.site-nav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:4px;padding:12px 20px;
+  background:rgba(0,0,0,.28);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.12)}
+.site-nav a{padding:8px 16px;border-radius:999px;font-size:14px;letter-spacing:.08em;color:rgba(255,255,255,.78);
+  text-decoration:none;transition:background .18s ease,color .18s ease}
+.site-nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+body:has(#p-home:target) .site-nav a[href="#p-home"],
+body:has(#p-1:target) .site-nav a[href="#p-1"],
+body:has(#p-2:target) .site-nav a[href="#p-2"],
+body:has(#p-3:target) .site-nav a[href="#p-3"],
+body:not(:has(.page:target)) .site-nav a[href="#p-home"]{
+  background:rgba(255,255,255,.92);color:#1a1610;font-weight:600}
+
+.page{display:none}
+.page--home{display:block}
+body:has(.page:target) .page{display:none}
+body:has(.page:target) .page:target{display:block}
+
+.gallery{display:grid;grid-template-columns:repeat(var(--gallery-columns,3),1fr);gap:12px}
+.gallery-item{margin:0}
+.gallery-empty{grid-column:1/-1;display:flex;align-items:center;justify-content:center;min-height:160px;
+  padding:24px;border:1px dashed rgba(255,255,255,.35);border-radius:8px;color:rgba(255,255,255,.7);
+  font-size:13.5px;letter-spacing:.06em;text-align:center}
+@media (max-width:720px){.gallery{grid-template-columns:repeat(2,1fr)}.site-nav{padding:10px 12px;gap:2px}
+  .site-nav a{padding:7px 12px;font-size:13px}}
+`;
+
+/** 生成多页导航条。items 为 [hash, 名称] 数组。 */
+export function pageNav(items) {
+  const links = items
+    .map(([hash, name]) => `<a href="#${esc(hash)}">${esc(name)}</a>`)
+    .join('');
+  return `<nav class="site-nav" aria-label="页面导航">${links}</nav>`;
+}
+
 /** 模板共同的文档外壳：保证导出的每个文件都是完整可独立打开的 HTML。 */
 export function page({ title, fontStack, css, body }) {
   return `<!DOCTYPE html>

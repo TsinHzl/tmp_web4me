@@ -22,18 +22,31 @@ const template = findTemplate(templateId);
 
 const state = { data: {} };
 let renderTimer = null;
+let previewUrl = null;
 
 function defaults() {
   const data = {};
-  for (const field of template.fields) data[field.id] = field.default ?? '';
+  for (const field of template.fields) {
+    // 图库字段的值是数组，每次重置都给新数组，避免与模板默认值共享引用。
+    data[field.id] = field.type === 'image-list'
+      ? [...(Array.isArray(field.default) ? field.default : [])]
+      : (field.default ?? '');
+  }
   return data;
 }
 
+/**
+ * 预览用 blob URL 而不是 srcdoc：
+ * about:srcdoc 下点击页内锚点会把 iframe 导航到父页面地址，
+ * 导致多页模板的 :target 切换失效。blob URL 与页面同源，锚点行为正常。
+ */
 function renderPreview() {
   const html = template.render({ ...state.data });
-  // 预览帧允许同源是为了内部布局观察；此处不改写作品内容，
-  // 导出与提交均使用同一 render 输出，保证所见即所得。
-  els.preview.srcdoc = html;
+  const url = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
+  const previous = previewUrl;
+  previewUrl = url;
+  els.preview.src = url;
+  if (previous) URL.revokeObjectURL(previous);
 }
 
 function scheduleRender() {
@@ -56,12 +69,14 @@ function buildFields() {
 
     const type = document.createElement('span');
     type.className = 'field-type';
-    type.textContent = field.type === 'image' ? '图片' : '文字';
+    type.textContent = field.type === 'image-list' ? '图库' : field.type === 'image' ? '图片' : '文字';
 
     head.append(label, type);
     item.append(head);
 
-    if (field.type === 'image') {
+    if (field.type === 'image-list') {
+      item.append(buildImageListField(field));
+    } else if (field.type === 'image') {
       item.append(buildImageField(field));
     } else {
       item.append(buildTextField(field));
@@ -147,8 +162,123 @@ function buildImageField(field) {
   return wrap;
 }
 
+/**
+ * 图库字段：一个「添加图片」按钮 + 缩略图列表，每张可单独删除。
+ * 值保存在 state.data[field.id] 的 data URL 数组里，按添加顺序排列。
+ */
+function buildImageListField(field) {
+  const wrap = document.createElement('div');
+  wrap.className = 'gallery-field';
+
+  const list = document.createElement('div');
+  list.className = 'gallery-list';
+
+  const error = document.createElement('p');
+  error.className = 'image-error';
+
+  const max = Number.isInteger(field.max) && field.max > 0 ? field.max : 12;
+
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.id = `f-${field.id}`;
+  input.accept = 'image/png,image/jpeg,image/webp,image/gif';
+  input.multiple = true;
+
+  const addButton = document.createElement('button');
+  addButton.className = 'btn btn-ghost btn-sm';
+  addButton.type = 'button';
+  addButton.textContent = '添加图片';
+
+  const counter = document.createElement('span');
+  counter.className = 'image-note';
+
+  const ensureArray = () => {
+    if (!Array.isArray(state.data[field.id])) {
+      state.data[field.id] = [];
+    }
+    return state.data[field.id];
+  };
+
+  const refresh = () => {
+    const items = ensureArray();
+    list.replaceChildren();
+    counter.textContent = `${items.length} / ${max} 张，按添加顺序排列`;
+    addButton.disabled = items.length >= max;
+    addButton.textContent = items.length >= max ? '已达上限' : '添加图片';
+
+    items.forEach((src, index) => {
+      const cell = document.createElement('div');
+      cell.className = 'gallery-cell';
+
+      const thumb = document.createElement('div');
+      thumb.className = 'gallery-thumb';
+      thumb.style.backgroundImage = `url("${src}")`;
+      thumb.setAttribute('role', 'img');
+      thumb.setAttribute('aria-label', `第 ${index + 1} 张`);
+
+      const remove = document.createElement('button');
+      remove.className = 'gallery-remove';
+      remove.type = 'button';
+      remove.textContent = '✕';
+      remove.setAttribute('aria-label', `删除第 ${index + 1} 张`);
+      remove.addEventListener('click', () => {
+        // 不可变更新：删除后得到新数组，避免直接改动被其他逻辑引用。
+        state.data[field.id] = ensureArray().filter((_, i) => i !== index);
+        refresh();
+        scheduleRender();
+      });
+
+      cell.append(thumb, remove);
+      list.append(cell);
+    });
+  };
+
+  addButton.addEventListener('click', () => input.click());
+
+  input.addEventListener('change', async () => {
+    error.textContent = '';
+    const files = [...(input.files ?? [])];
+    if (files.length === 0) return;
+    const current = ensureArray();
+    const room = max - current.length;
+    if (room <= 0) {
+      error.textContent = `最多 ${max} 张`;
+      input.value = '';
+      return;
+    }
+    addButton.disabled = true;
+    try {
+      const picked = files.slice(0, room);
+      const added = [];
+      for (const file of picked) {
+        added.push(await compressImage(file));
+      }
+      state.data[field.id] = [...current, ...added];
+      if (files.length > room) {
+        error.textContent = `最多 ${max} 张，已忽略超出部分`;
+      }
+      refresh();
+      scheduleRender();
+    } catch (err) {
+      error.textContent = err.message;
+      refresh();
+    } finally {
+      input.value = '';
+      addButton.disabled = false;
+      refresh();
+    }
+  });
+
+  const controls = document.createElement('div');
+  controls.className = 'gallery-controls';
+  controls.append(addButton, counter, input);
+
+  wrap.append(list, controls, error);
+  refresh();
+  return wrap;
+}
+
 function showError(message) {
-  els.error.hidden = false;
   els.main.hidden = true;
   els.errorText.textContent = message;
 }

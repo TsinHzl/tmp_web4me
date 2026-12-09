@@ -46,9 +46,16 @@ export function validateTemplateModule(mod) {
       if (typeof field.id !== 'string' || field.id === '') problems.push('字段 id 非法');
       if (ids.has(field.id)) problems.push(`字段 id 重复：${field.id}`);
       ids.add(field.id);
-      if (field.type !== 'text' && field.type !== 'image') problems.push(`字段类型非法：${field.type}`);
+      if (field.type !== 'text' && field.type !== 'image' && field.type !== 'image-list') {
+        problems.push(`字段类型非法：${field.type}`);
+      }
       if (typeof field.label !== 'string' || field.label === '') problems.push(`字段显示名非法：${field.id}`);
-      if (field.default !== undefined && typeof field.default !== 'string') {
+      if (field.type === 'image-list') {
+        if (!Array.isArray(field.default)) problems.push(`图库字段默认值必须是数组：${field.id}`);
+        if (field.max !== undefined && (!Number.isInteger(field.max) || field.max < 1)) {
+          problems.push(`图库字段 max 必须是正整数：${field.id}`);
+        }
+      } else if (field.default !== undefined && typeof field.default !== 'string') {
         problems.push(`字段默认值必须是字符串：${field.id}`);
       }
     }
@@ -71,7 +78,10 @@ export function validateTemplateModule(mod) {
 export function defaultsOf(mod) {
   const data = {};
   for (const field of mod.fields) {
-    data[field.id] = field.default ?? '';
+    // 图库字段的值是数组，且每次调用都要给新数组，避免调用方改动污染默认值。
+    data[field.id] = field.type === 'image-list'
+      ? [...(Array.isArray(field.default) ? field.default : [])]
+      : (field.default ?? '');
   }
   return data;
 }

@@ -13,11 +13,12 @@ function showError(message) {
 }
 
 /**
- * 缩略图用 sandbox 帧以缩略框自身宽度渲染，不做缩放：
- * - 模板本就是响应式布局，窄宽下即呈现移动版式，作为缩略图可读
- * - sandbox 为空字符串，作品内脚本不会在首页执行
- * - 避免 transform 缩放在部分环境下不绘制的问题
+ * 缩略图用 blob URL 而不是 srcdoc：
+ * srcdoc 下多页模板依赖的 body:has(:target) 规则计算异常，首页会整块空白。
+ * sandbox 为空字符串，作品内脚本不会在首页执行。
  */
+const thumbUrls = [];
+
 function thumbnail(html) {
   const frame = document.createElement('iframe');
   frame.className = 'card-frame';
@@ -26,7 +27,10 @@ function thumbnail(html) {
   frame.setAttribute('tabindex', '-1');
   frame.setAttribute('aria-hidden', 'true');
   frame.title = '模板缩略预览';
-  frame.srcdoc = html;
+
+  const url = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
+  thumbUrls.push(url);
+  frame.src = url;
   return frame;
 }
 

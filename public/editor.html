@@ -56,6 +56,19 @@
   </section>
 </main>
 
+<script>
+  // 模块加载失败时给出可操作提示，而不是永远停在「加载中」。
+  // 典型原因：浏览器缓存了旧版模板文件，新模板 import 的导出不存在。
+  setTimeout(function () {
+    var main = document.getElementById('editor-main');
+    var err = document.getElementById('editor-error');
+    if (main && main.hidden && err && err.hidden) {
+      document.getElementById('editor-error-text').textContent =
+        '编辑器脚本加载失败，多半是浏览器缓存了旧版本文件。请按 Ctrl+Shift+R（Mac 为 Cmd+Shift+R）强制刷新后重试。';
+      err.hidden = false;
+    }
+  }, 4000);
+</script>
 <script type="module" src="/editor/editor.js"></script>
 </body>
 </html>

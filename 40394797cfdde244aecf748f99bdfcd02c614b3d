@@ -1,0 +1,142 @@
+public/templates/t10-kunqu-stage.js
+  7fd1d8640e1bfcdf 1-67
+public/templates/t50-design-showcase.js
+  7fd1d8640e1bfcdf 1-68
+public/templates/t08-calligraphy-show.js
+  7fd1d8640e1bfcdf 1-60
+public/templates/t04-bluewhite-porcelain.js
+  7fd1d8640e1bfcdf 1-55
+public/templates/t48-film-week.js
+  7fd1d8640e1bfcdf 1-63
+public/templates/t16-ai-literacy.js
+  7fd1d8640e1bfcdf 1-60
+public/templates/t13-micro-lab.js
+  7fd1d8640e1bfcdf 1-65
+public/templates/t28-student-media.js
+  7fd1d8640e1bfcdf 1-72
+public/templates/t32-basketball-final.js
+  7fd1d8640e1bfcdf 1-62
+public/templates/t39-safety-drill.js
+  7fd1d8640e1bfcdf 1-59
+public/templates/t49-zine-issue.js
+  7fd1d8640e1bfcdf 1-61
+CLAUDE.md
+  7fd1d8640e1bfcdf 7,43
+public/templates/t34-football-league.js
+  7fd1d8640e1bfcdf 1-58
+public/templates/t09-lantern-riddle.js
+  7fd1d8640e1bfcdf 1-71
+public/templates/t37-esports-cup.js
+  7fd1d8640e1bfcdf 1-65
+public/templates/t35-swim-gala.js
+  7fd1d8640e1bfcdf 1-64
+public/templates/t44-career-path.js
+  7fd1d8640e1bfcdf 1-90
+public/templates/t11-science-fair.js
+  7fd1d8640e1bfcdf 1-92
+public/templates/t19-ocean-depth.js
+  7fd1d8640e1bfcdf 1-92
+public/templates/t18-geology-field.js
+  7fd1d8640e1bfcdf 1-64
+public/templates/t27-board-newspaper.js
+  7fd1d8640e1bfcdf 1-63
+public/templates/t20-energy-future.js
+  7fd1d8640e1bfcdf 1-63
+public/templates/t30-new-semester.js
+  7fd1d8640e1bfcdf 1-55
+public/templates/t21-club-fair.js
+  7fd1d8640e1bfcdf 1-82
+public/templates/t05-woodblock-print.js
+  7fd1d8640e1bfcdf 1-60
+public/templates/t25-library-week.js
+  7fd1d8640e1bfcdf 1-59
+public/templates/t29-graduation-season.js
+  7fd1d8640e1bfcdf 1-81
+public/templates/t38-volunteer-day.js
+  7fd1d8640e1bfcdf 1-77
+public/templates/t46-internship-fair.js
+  7fd1d8640e1bfcdf 1-65
+public/templates/t07-opera-mask.js
+  7fd1d8640e1bfcdf 1-77
+public/templates/t01-ink-wash-poetry.js
+  7fd1d8640e1bfcdf 1-57
+public/templates/t06-tea-ritual.js
+  7fd1d8640e1bfcdf 1-61
+public/templates/t45-dev-portfolio.js
+  7fd1d8640e1bfcdf 1-70
+public/templates/t41-mental-care.js
+  7fd1d8640e1bfcdf 1-61
+public/templates/registry.js
+  7fd1d8640e1bfcdf 1-50,56-61,66
+public/templates/t26-dorm-culture.js
+  7fd1d8640e1bfcdf 1-77
+public/templates/t03-dunhuang-mural.js
+  7fd1d8640e1bfcdf 1-92
+public/templates/t43-food-safety.js
+  7fd1d8640e1bfcdf 1-62
+public/templates/t42-zero-waste.js
+  7fd1d8640e1bfcdf 1-63
+public/templates/t02-papercut-craft.js
+  7fd1d8640e1bfcdf 1-61
+public/templates/t12-astronomy-night.js
+  7fd1d8640e1bfcdf 1-70
+public/templates/t17-math-beauty.js
+  7fd1d8640e1bfcdf 1-62
+public/templates/t14-climate-now.js
+  7fd1d8640e1bfcdf 1-69
+public/templates/t31-sports-meet.js
+  7fd1d8640e1bfcdf 1-86
+public/templates/t22-campus-radio.js
+  7fd1d8640e1bfcdf 1-65
+public/templates/t15-space-mission.js
+  7fd1d8640e1bfcdf 1-95
+public/templates/t24-study-tour.js
+  7fd1d8640e1bfcdf 1-85
+public/templates/t36-chess-open.js
+  7fd1d8640e1bfcdf 1-64
+public/templates/t40-blood-drive.js
+  7fd1d8640e1bfcdf 1-62
+public/templates/t33-campus-marathon.js
+  7fd1d8640e1bfcdf 1-66
+scripts/check-templates.js
+  7fd1d8640e1bfcdf 18-19
+README.md
+  7fd1d8640e1bfcdf 3,5-6,116,128
+public/templates/t47-photo-exhibit.js
+  7fd1d8640e1bfcdf 1-87
+public/templates/t23-debate-open.js
+  7fd1d8640e1bfcdf 1-71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.20",
+  "base_commit_sha": "40394797cfdde244aecf748f99bdfcd02c614b3d",
+  "prompts": {
+    "5335b8cd1fba26b1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5b75a522-eca4-428a-9ac3-2993a8b08451",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "TsinHzl <tsinhzl@icloud.com>",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 3518,
+      "overriden_lines": 0
+    },
+    "7fd1d8640e1bfcdf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5b3b2b6d-cf78-45c5-8f66-2c1714e788a7",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "human_author": "TsinHzl <tsinhzl@icloud.com>",
+      "messages": [],
+      "total_additions": 3526,
+      "total_deletions": 939,
+      "accepted_lines": 3522,
+      "overriden_lines": 0
+    }
+  }
+}

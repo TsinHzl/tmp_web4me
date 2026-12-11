@@ -1,0 +1,148 @@
+public/templates/t29-graduation-season.js
+  7fd1d8640e1bfcdf 1-3,16-21,29,48-49,51-52,77
+public/templates/t15-space-mission.js
+  7fd1d8640e1bfcdf 1-3,13-23,33,58-61,82
+public/templates/t31-sports-meet.js
+  7fd1d8640e1bfcdf 1-3,13-22,27-35,43-44,66-68,86,97
+public/templates/t10-kunqu-stage.js
+  7fd1d8640e1bfcdf 1,9-20,29-30,65-66
+public/templates/t20-energy-future.js
+  7fd1d8640e1bfcdf 1,9-18,25,45-47,60
+public/templates/t12-astronomy-night.js
+  7fd1d8640e1bfcdf 1,10-20,27-28,55-57,71-72
+public/templates/t03-dunhuang-mural.js
+  7fd1d8640e1bfcdf 1-3,12-21,26-31,44-45,81,89
+public/templates/t02-papercut-craft.js
+  7fd1d8640e1bfcdf 1,9-21,28,50-55,62,69
+public/templates/t42-zero-waste.js
+  7fd1d8640e1bfcdf 1,9-24,31-32,49-53,66-67
+README.md
+  7fd1d8640e1bfcdf 7
+public/templates/t16-ai-literacy.js
+  7fd1d8640e1bfcdf 1,9-14,21,38-39,54
+public/templates/t18-geology-field.js
+  7fd1d8640e1bfcdf 1,9-15,23,42-43,58
+public/templates/t07-opera-mask.js
+  7fd1d8640e1bfcdf 1-3,12-27,40-41,73,80
+public/templates/t23-debate-open.js
+  7fd1d8640e1bfcdf 1,9-14,23,40-42,61
+public/templates/t25-library-week.js
+  7fd1d8640e1bfcdf 1,10-15,22,39-40,53
+public/templates/t28-student-media.js
+  7fd1d8640e1bfcdf 1,10-15,22,42-43,64
+public/templates/t39-safety-drill.js
+  7fd1d8640e1bfcdf 1,9-14,22,37-38,52
+public/editor/editor.js
+  7fd1d8640e1bfcdf 27-41,45-46,70-79,95,104-111,312-507
+public/templates/t14-climate-now.js
+  7fd1d8640e1bfcdf 1,9-18,25,50-52,66
+public/templates/t24-study-tour.js
+  7fd1d8640e1bfcdf 1-3,13-22,33,45-48,71
+public/templates/t49-zine-issue.js
+  7fd1d8640e1bfcdf 1-3,12-23,30-31,48-51,66-67
+public/templates/t13-micro-lab.js
+  7fd1d8640e1bfcdf 1,8-27,35-36,55-57,73-74
+public/templates/t36-chess-open.js
+  7fd1d8640e1bfcdf 1,9-14,23,40-41,57
+scripts/check-templates.js
+  7fd1d8640e1bfcdf 62-106
+public/templates/t17-math-beauty.js
+  7fd1d8640e1bfcdf 1,9-20,27-28,44-45,63-64
+public/templates/t21-club-fair.js
+  7fd1d8640e1bfcdf 1-3,12-21,34,71
+public/templates/t27-board-newspaper.js
+  7fd1d8640e1bfcdf 1,9-14,21,42-43,57
+public/templates/t44-career-path.js
+  7fd1d8640e1bfcdf 1-3,12-21,23-32,43-44,62-65,83,88
+public/templates/t22-campus-radio.js
+  7fd1d8640e1bfcdf 1,9-14,22,43-44,58
+public/templates/t48-film-week.js
+  7fd1d8640e1bfcdf 1,9-22,30,47-51,59,66
+public/templates/t30-new-semester.js
+  7fd1d8640e1bfcdf 1,9-21,28,43-50,56,62
+public/templates/t06-tea-ritual.js
+  7fd1d8640e1bfcdf 1,9-15,24-25,54-55
+public/templates/t11-science-fair.js
+  7fd1d8640e1bfcdf 1-3,13-22,29-34,42-43,64-65,82,99
+public/templates/t04-bluewhite-porcelain.js
+  7fd1d8640e1bfcdf 1,9-19,26-27,56-57
+public/templates/t47-photo-exhibit.js
+  7fd1d8640e1bfcdf 1-3,17-33,42,44-49,80,88,104
+server/templates.js
+  7fd1d8640e1bfcdf 31-38,57,66-78,99-101,105,110-122
+public/templates/t01-ink-wash-poetry.js
+  7fd1d8640e1bfcdf 1,10-17,23,42-51,56,65
+public/templates/t34-football-league.js
+  7fd1d8640e1bfcdf 1,9-14,22,35-36,50
+public/templates/t38-volunteer-day.js
+  7fd1d8640e1bfcdf 1-3,11-27,40-41,73,80
+public/templates/t40-blood-drive.js
+  7fd1d8640e1bfcdf 1,9-24,33-34,47-50,65-66
+public/templates/t46-internship-fair.js
+  7fd1d8640e1bfcdf 1,9-24,33-34,41-42,44,49-50,61,64
+CLAUDE.md
+  7fd1d8640e1bfcdf 39-41,43-44,46
+public/templates/t45-dev-portfolio.js
+  7fd1d8640e1bfcdf 1,9-18,27,46-47,65
+public/assets/editor.css
+  7fd1d8640e1bfcdf 114-165
+public/templates/t09-lantern-riddle.js
+  7fd1d8640e1bfcdf 1,8-20,30,54-60,70,76
+public/templates/t43-food-safety.js
+  7fd1d8640e1bfcdf 1,9-24,32-33,51-54,68-69
+public/templates/t37-esports-cup.js
+  7fd1d8640e1bfcdf 1,9-14,22,43-44,58
+public/templates/t05-woodblock-print.js
+  7fd1d8640e1bfcdf 1,9-15,22,39-43,57-58
+public/templates/t19-ocean-depth.js
+  7fd1d8640e1bfcdf 1-3,12-21,23-33,43-44,66-70,86,91
+public/templates/t35-swim-gala.js
+  7fd1d8640e1bfcdf 1,9-14,23,42-43,57
+public/templates/shared.js
+  7fd1d8640e1bfcdf 55-89,176-202
+public/templates/t08-calligraphy-show.js
+  7fd1d8640e1bfcdf 1,10-15,22,54
+public/templates/t32-basketball-final.js
+  7fd1d8640e1bfcdf 1,8-24,34,55-62,68,73
+public/templates/t33-campus-marathon.js
+  7fd1d8640e1bfcdf 1,9-14,22,44-45,59
+public/templates/t50-design-showcase.js
+  7fd1d8640e1bfcdf 1,9-21,28,55-61,67,74
+public/templates/t41-mental-care.js
+  7fd1d8640e1bfcdf 1,9-21,28,48-54,60,67
+public/templates/t26-dorm-culture.js
+  7fd1d8640e1bfcdf 1-3,12-20,28-29,49-50,52-64,71,81-82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.20",
+  "base_commit_sha": "fc9fd8f8690bbcc2f868faa53a0f826a10400b8b",
+  "prompts": {
+    "5335b8cd1fba26b1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5b75a522-eca4-428a-9ac3-2993a8b08451",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "TsinHzl <tsinhzl@icloud.com>",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 3518,
+      "overriden_lines": 0
+    },
+    "7fd1d8640e1bfcdf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5b3b2b6d-cf78-45c5-8f66-2c1714e788a7",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "human_author": "TsinHzl <tsinhzl@icloud.com>",
+      "messages": [],
+      "total_additions": 1421,
+      "total_deletions": 258,
+      "accepted_lines": 1405,
+      "overriden_lines": 0
+    }
+  }
+}

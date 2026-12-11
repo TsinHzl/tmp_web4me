@@ -15,8 +15,8 @@ async function main() {
 
   const map = await loadTemplates(PUBLIC_ROOT);
   const ids = [...map.keys()];
-  if (ids.length !== 12) {
-    throw new Error(`模板数量应为 12，实际为 ${ids.length}`);
+  if (ids.length !== 50) {
+    throw new Error(`模板数量应为 50，实际为 ${ids.length}`);
   }
 
   const manifest = templateManifest(map);

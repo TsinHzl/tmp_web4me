@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 项目
 
-课堂用「文化宣传网页模板工具」：学生选模板 → 换图换字 → 导出单个自包含 HTML（图片 base64 内嵌）→ 可选提交给老师；教师后台集中查看/下载。12 个模板（10 单页 + 2 多页，多页含 `image-list` 图库）。
+课堂用「文化宣传网页模板工具」：学生选模板 → 换图换字 → 导出单个自包含 HTML（图片 base64 内嵌）→ 可选提交给老师；教师后台集中查看/下载。50 个模板（38 单页 + 12 多页，多页含 `image-list` 图库）。
 
 硬约束：**零 npm 依赖、无构建步骤**。后端只用 Node 标准库（`http`/`fs`/`crypto`），前端原生 ESM + CSS。引入依赖或构建链属架构变更，需先评审。
 
@@ -40,7 +40,7 @@ sudo journalctl -u template-studio -f
 - `render(data)` 必须返回 `<!DOCTYPE html>` 开头的完整文档，统一经 `shared.js` 的 `page({title, fontStack, css, body})`
 - 复用 `esc / textLines / imageSlot / imageList / pageNav / PAGE_CSS / IMAGE_CSS`；图片槽位无图时用纯 CSS 占位纹理，与有图时同尺寸（导出不跳动）
 
-新增模板 = 新建 `tNN-*.js` + 在 `registry.js` 数组追加。**`scripts/check-templates.js` 硬编码断言模板数为 12**，README 里同处数字也要同步改。
+新增模板 = 新建 `tNN-*.js` + 在 `registry.js` 数组追加。**`scripts/check-templates.js` 硬编码断言模板数为 50**，README 里同处数字也要同步改。
 
 多页模板：`pageNav([['p-home', '首页'], ...])` + 若干 `<section class="page" id="p-...">`，必须有 `p-home`；切页纯 CSS `:target` / `body:has(...)`，不写 JS；check 脚本校验 nav 的 href 与 section id 一一对应。
 

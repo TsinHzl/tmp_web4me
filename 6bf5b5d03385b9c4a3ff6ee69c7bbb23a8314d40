@@ -1,0 +1,36 @@
+public/templates/shared.js
+  7fd1d8640e1bfcdf 35,44,51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.20",
+  "base_commit_sha": "6bf5b5d03385b9c4a3ff6ee69c7bbb23a8314d40",
+  "prompts": {
+    "5335b8cd1fba26b1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5b75a522-eca4-428a-9ac3-2993a8b08451",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "TsinHzl <tsinhzl@icloud.com>",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 3518,
+      "overriden_lines": 0
+    },
+    "7fd1d8640e1bfcdf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5b3b2b6d-cf78-45c5-8f66-2c1714e788a7",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "human_author": "TsinHzl <tsinhzl@icloud.com>",
+      "messages": [],
+      "total_additions": 3,
+      "total_deletions": 3,
+      "accepted_lines": 3,
+      "overriden_lines": 0
+    }
+  }
+}

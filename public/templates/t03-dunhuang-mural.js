@@ -1,4 +1,7 @@
-import { esc, textLines, imageSlot, imageList, pageNav, page, SERIF, SANS, IMAGE_CSS, PAGE_CSS } from './shared.js';
+import {
+  esc, textLines, imageSlot, imageList, pageNav, statGrid, textList, page,
+  SERIF, SANS, IMAGE_CSS, PAGE_CSS, STAT_CSS, LIST_CSS,
+} from './shared.js';
 
 const fields = [
   { id: 'siteTitle', label: '站点名称', type: 'text', default: '敦煌壁画 · 数字展廊' },
@@ -6,10 +9,26 @@ const fields = [
   { id: 'homeLead', label: '首页 · 导语', type: 'text', default: '莫高窟的墙壁上，四种颜色讲完了十个世纪的故事。' },
   { id: 'homeCover', label: '首页 · 主图', type: 'image', default: '' },
   { id: 'homeBody', label: '首页 · 正文', type: 'text', default: '自北凉至元代，敦煌的工匠用土红、石青、石绿与金箔，在洞窟中留下四万五千平方米壁画。' },
+  {
+    id: 'stats',
+    label: '首页 · 数据看板',
+    type: 'stats',
+    default: [
+      { value: '45,000', label: '平方米壁画' },
+      { value: '735', label: '现存洞窟' },
+      { value: '10', label: '个世纪' },
+    ],
+  },
   { id: 'muralTitle', label: '壁画长廊 · 标题', type: 'text', default: '壁画长廊' },
   { id: 'muralIntro', label: '壁画长廊 · 导语', type: 'text', default: '按开凿年代排列，图片全部由你上传。' },
   { id: 'muralGallery', label: '壁画长廊 · 图库', type: 'image-list', default: [], max: 12 },
   { id: 'muralBody', label: '壁画长廊 · 正文', type: 'text', default: '早期壁画以土红为底，人物粗放；盛唐转向经变画的繁密构图，青绿与金箔开始大量出现。' },
+  {
+    id: 'periods',
+    label: '壁画长廊 · 年代索引',
+    type: 'list',
+    default: ['北凉 · 第 272 窟', '北魏 · 第 254 窟', '盛唐 · 第 45 窟', '元代 · 第 3 窟'],
+  },
   { id: 'storyTitle', label: '故事 · 标题', type: 'text', default: '九色鹿' },
   { id: 'storyBody', label: '故事 · 正文', type: 'text', default: '恒河边的九色鹿救起溺水者，只求他不要说出自己的住处。\n溺水者转身便向国王告密，只为换取赏金。\n故事的最后，背叛者身上长满恶疮——壁画用一整面墙讲完了这个道理。' },
   { id: 'mapTitle', label: '洞窟导览 · 标题', type: 'text', default: '洞窟导览' },
@@ -22,6 +41,8 @@ function render(data) {
   const css = `
 ${IMAGE_CSS}
 ${PAGE_CSS}
+${STAT_CSS}
+${LIST_CSS}
 body{background:#e9dcc1;color:#3a2c21;font-family:${SANS}}
 .site{max-width:880px;margin:0 auto;padding:0 22px 72px;
   background:radial-gradient(circle at 50% -8%, rgba(140,58,37,.16), transparent 62%)}
@@ -57,6 +78,7 @@ ${pageNav([['p-home', '首页'], ['p-1', '壁画长廊'], ['p-2', '故事'], ['p
     <div class="caisson"><span></span><span></span><span></span></div>
     <div class="cover">${imageSlot(data.homeCover, { alt: '壁画主图', tone: 'red', ratio: '21 / 10' })}</div>
     <div class="body">${textLines(data.homeBody)}</div>
+    ${statGrid(data.stats)}
   </section>
 
   <section class="page" id="p-1">
@@ -64,6 +86,7 @@ ${pageNav([['p-home', '首页'], ['p-1', '壁画长廊'], ['p-2', '故事'], ['p
     <p class="lead">${esc(data.muralIntro)}</p>
     ${imageList(data.muralGallery, { alt: '壁画', tone: 'red', ratio: '4 / 3', columns: 3 })}
     <div class="body">${textLines(data.muralBody)}</div>
+    ${textList(data.periods)}
   </section>
 
   <section class="page" id="p-2">

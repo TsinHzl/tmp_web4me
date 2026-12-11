@@ -1,4 +1,7 @@
-import { esc, textLines, imageSlot, imageList, pageNav, page, SANS, IMAGE_CSS, PAGE_CSS } from './shared.js';
+import {
+  esc, textLines, imageSlot, imageList, pageNav, textList, page,
+  SANS, IMAGE_CSS, PAGE_CSS, LIST_CSS,
+} from './shared.js';
 
 const fields = [
   { id: 'siteTitle', label: '站点名称', type: 'text', default: '深空探测 · 任务档案' },
@@ -7,10 +10,17 @@ const fields = [
   { id: 'homeCover', label: '首页 · 主图', type: 'image', default: '' },
   { id: 'homeBody', label: '首页 · 正文', type: 'text', default: '探测器将在火星轨道停留 14 个月，采集火卫一表面样本后返回地球。' },
   { id: 'timelineTitle', label: '任务节点 · 标题', type: 'text', default: '任务时间线' },
-  { id: 't1', label: '节点 1', type: 'text', default: 'T+0　发射，进入地球停泊轨道' },
-  { id: 't2', label: '节点 2', type: 'text', default: 'T+72h　地火转移轨道点火' },
-  { id: 't3', label: '节点 3', type: 'text', default: 'T+218d　火星近拱点制动' },
-  { id: 't4', label: '节点 4', type: 'text', default: 'T+402d　火卫一表面采样' },
+  {
+    id: 'nodes',
+    label: '任务节点',
+    type: 'list',
+    default: [
+      'T+0　发射，进入地球停泊轨道',
+      'T+72h　地火转移轨道点火',
+      'T+218d　火星近拱点制动',
+      'T+402d　火卫一表面采样',
+    ],
+  },
   { id: 'galleryTitle', label: '任务影像 · 标题', type: 'text', default: '任务影像' },
   { id: 'gallery', label: '任务影像 · 图库', type: 'image-list', default: [], max: 12 },
   { id: 'footer', label: '全站落款', type: 'text', default: '航天社 · 深空探测小组' },
@@ -20,6 +30,7 @@ function render(data) {
   const css = `
 ${IMAGE_CSS}
 ${PAGE_CSS}
+${LIST_CSS}
 body{background:#070a12;color:#dfe4ee;font-family:${SANS}}
 .site{max-width:900px;margin:0 auto;padding:0 22px 72px;
   background-image:linear-gradient(rgba(120,150,210,.06) 1px, transparent 1px),
@@ -44,9 +55,10 @@ h2{font-size:clamp(22px,4.4vw,30px);font-weight:600;margin:0 0 14px;color:#c9d6e
 .orbits span:nth-child(2){width:200px;height:200px}
 .orbits span:nth-child(3){width:290px;height:290px}
 .timeline{margin:6px 0 0;padding-left:22px;border-left:1px solid rgba(255,122,26,.45)}
-.timeline p{position:relative;margin:0 0 18px;padding-left:6px;font-size:15px;line-height:1.9;color:#c3cee4}
-.timeline p::before{content:"";position:absolute;left:-29px;top:9px;width:7px;height:7px;border-radius:50%;
-  background:#ff7a1a;box-shadow:0 0 10px rgba(255,122,26,.8)}
+.timeline-list{margin:0;gap:12px}
+.timeline-list li{position:relative;padding-left:6px;font-size:15px;line-height:1.9;color:#c3cee4}
+.timeline-list li::before{content:"";position:absolute;left:-29px;top:9px;width:7px;height:7px;
+  border-radius:50%;background:#ff7a1a;box-shadow:0 0 10px rgba(255,122,26,.8);opacity:1}
 footer{margin-top:52px;padding-top:20px;border-top:1px solid rgba(120,150,210,.2);
   text-align:center;font-size:12px;letter-spacing:.24em;color:#77869f}
 @media (max-width:640px){.site{padding:0 16px 56px}.page{padding-top:34px}.orbits{height:120px}}
@@ -67,12 +79,7 @@ ${pageNav([['p-home', '首页'], ['p-1', '任务节点'], ['p-2', '任务影像'
 
   <section class="page" id="p-1">
     <h2>${esc(data.timelineTitle)}</h2>
-    <div class="timeline">
-      <p>${esc(data.t1)}</p>
-      <p>${esc(data.t2)}</p>
-      <p>${esc(data.t3)}</p>
-      <p>${esc(data.t4)}</p>
-    </div>
+    <div class="timeline">${textList(data.nodes, { className: 'timeline-list' })}</div>
   </section>
 
   <section class="page" id="p-2">

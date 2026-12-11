@@ -1,4 +1,7 @@
-import { esc, textLines, imageSlot, imageList, pageNav, page, SANS, IMAGE_CSS, PAGE_CSS } from './shared.js';
+import {
+  esc, textLines, imageSlot, imageList, pageNav, statGrid, textList, page,
+  SANS, IMAGE_CSS, PAGE_CSS, STAT_CSS, LIST_CSS,
+} from './shared.js';
 
 const fields = [
   { id: 'siteTitle', label: '站点名称', type: 'text', default: '校园科学节 · 2025' },
@@ -7,13 +10,28 @@ const fields = [
   { id: 'homeDate', label: '首页 · 时间地点', type: 'text', default: '12 月 6 日 · 体育馆' },
   { id: 'homeCover', label: '首页 · 主图', type: 'image', default: '' },
   { id: 'homeBody', label: '首页 · 正文', type: 'text', default: '科学节不评奖，只看谁能把问题讲清楚。展板前站着的就是作者，随时可以被追问。' },
+  {
+    id: 'stats',
+    label: '首页 · 数据看板',
+    type: 'stats',
+    default: [
+      { value: '37', label: '个展项' },
+      { value: '3', label: '个工作坊' },
+      { value: '2', label: '天展期' },
+    ],
+  },
   { id: 'expoTitle', label: '展项 · 标题', type: 'text', default: '展项现场' },
   { id: 'expoIntro', label: '展项 · 导语', type: 'text', default: '把现场的展板和实验照片放进来，最多十二张。' },
   { id: 'expoGallery', label: '展项 · 图库', type: 'image-list', default: [], max: 12 },
   { id: 'expoBody', label: '展项 · 正文', type: 'text', default: '最受欢迎的是磁流体展台——两千颗铁粉在磁场里长出尖刺，围观的人换了一轮又一轮。' },
   { id: 'workshopTitle', label: '工作坊 · 标题', type: 'text', default: '动手工作坊' },
   { id: 'workshopBody', label: '工作坊 · 正文', type: 'text', default: '三个工作坊同时开放：显微镜切片、简易电路、纸桥承重。现场报名，材料用完为止。' },
-  { id: 'scheduleInfo', label: '日程', type: 'text', default: '09:00 开幕 · 09:30 展项开放\n11:00 工作坊第一场 · 14:00 工作坊第二场\n16:30 闭幕分享' },
+  {
+    id: 'schedule',
+    label: '日程',
+    type: 'list',
+    default: ['09:00 开幕', '09:30 展项开放', '11:00 工作坊第一场', '14:00 工作坊第二场', '16:30 闭幕分享'],
+  },
   { id: 'footer', label: '全站落款', type: 'text', default: '理科教研组 · 科学节筹备组' },
 ];
 
@@ -21,6 +39,8 @@ function render(data) {
   const css = `
 ${IMAGE_CSS}
 ${PAGE_CSS}
+${STAT_CSS}
+${LIST_CSS}
 body{background:#eef4fb;color:#16232f;font-family:${SANS}}
 .site{max-width:900px;margin:0 auto;padding:0 22px 72px}
 .site-nav{background:rgba(15,86,168,.92)}
@@ -41,7 +61,8 @@ h2{font-size:clamp(22px,4.4vw,30px);font-weight:700;margin:0 0 14px;color:#122f4
 .stamp{display:inline-block;padding:8px 16px;border-radius:999px;background:#0f56a8;color:#fff;
   font-size:13px;letter-spacing:.16em;margin:0 0 24px}
 .schedule{margin:26px 0 0;padding:22px;border-radius:10px;background:#fff;border:1px solid rgba(15,86,168,.2)}
-.schedule pre{margin:0;font-family:${SANS};font-size:15px;line-height:2.1;color:#2b3d4f;white-space:pre-wrap}
+.schedule-list{margin:0;gap:6px}
+.schedule-list li{font-size:15px;line-height:2;color:#2b3d4f}
 footer{margin-top:52px;padding-top:20px;border-top:1px solid rgba(15,86,168,.2);
   text-align:center;font-size:12px;letter-spacing:.22em;color:#6b7f93}
 @media (max-width:640px){.site{padding:0 16px 56px}.page{padding-top:34px}}
@@ -58,6 +79,7 @@ ${pageNav([['p-home', '首页'], ['p-1', '展项'], ['p-2', '工作坊'], ['p-3'
     <p class="stamp">${esc(data.homeDate)}</p>
     <div class="cover">${imageSlot(data.homeCover, { alt: '科学节现场', tone: 'cloud', ratio: '21 / 10' })}</div>
     <div class="body">${textLines(data.homeBody)}</div>
+    ${statGrid(data.stats)}
   </section>
 
   <section class="page" id="p-1">
@@ -74,7 +96,7 @@ ${pageNav([['p-home', '首页'], ['p-1', '展项'], ['p-2', '工作坊'], ['p-3'
 
   <section class="page" id="p-3">
     <h2>当天日程</h2>
-    <div class="schedule"><pre>${esc(data.scheduleInfo)}</pre></div>
+    <div class="schedule">${textList(data.schedule, { className: 'schedule-list' })}</div>
   </section>
 
   <footer>${esc(data.footer)}</footer>

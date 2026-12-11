@@ -1,4 +1,4 @@
-import { esc, textLines, imageSlot, page, SERIF, IMAGE_CSS } from './shared.js';
+import { esc, textLines, imageSlot, statGrid, quoteBlock, page, SERIF, IMAGE_CSS, STAT_CSS, QUOTE_CSS } from './shared.js';
 
 const fields = [
   { id: 'eyebrow', label: '眉题', type: 'text', default: '景德镇 · 青花' },
@@ -6,12 +6,25 @@ const fields = [
   { id: 'subtitle', label: '副标题', type: 'text', default: '钴料一笔，落进一千三百度的窑火' },
   { id: 'cover', label: '器物图', type: 'image', default: '' },
   { id: 'body', label: '正文', type: 'text', default: '青花以钴料在素坯上作画，罩一层透明釉后入窑高温一次烧成。蓝在釉下，白由胎出，两者从不混在一起。' },
+  {
+    id: 'stats',
+    label: '器物数据',
+    type: 'stats',
+    default: [
+      { value: '1300℃', label: '烧成温度' },
+      { value: '一次', label: '高温烧成' },
+      { value: '明永乐', label: '青花鼎盛' },
+    ],
+  },
+  { id: 'quote', label: '匠人语', type: 'quote', default: { text: '白釉为纸，青料为墨。', cite: '窑工笔记' } },
   { id: 'footer', label: '落款', type: 'text', default: '陶瓷社 · 传统工艺单元' },
 ];
 
 function render(data) {
   const css = `
 ${IMAGE_CSS}
+${STAT_CSS}
+${QUOTE_CSS}
 .plate{min-height:100vh;background:#f7f9fb;color:#1a2a4a;padding:70px 24px 64px;
   background-image:radial-gradient(circle at 78% 16%, rgba(31,63,140,.07), transparent 46%)}
 .sheet{position:relative;max-width:700px;margin:0 auto;padding:52px 46px 44px;background:#fff;
@@ -40,6 +53,8 @@ footer{margin-top:32px;text-align:center;font-size:12px;letter-spacing:.26em;col
   <p class="subtitle">${esc(data.subtitle)}</p>
   <div class="cover">${imageSlot(data.cover, { alt: '青花器物', tone: 'cloud', ratio: '4 / 3' })}</div>
   <div class="body">${textLines(data.body)}</div>
+  ${statGrid(data.stats)}
+  ${quoteBlock(data.quote)}
   <footer>${esc(data.footer)}</footer>
 </div></div>`;
 

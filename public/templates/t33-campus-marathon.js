@@ -1,4 +1,4 @@
-import { esc, textLines, imageSlot, page, SANS, IMAGE_CSS } from './shared.js';
+import { esc, textLines, imageSlot, textList, page, SANS, IMAGE_CSS, LIST_CSS } from './shared.js';
 
 const fields = [
   { id: 'eyebrow', label: '眉题', type: 'text', default: '校园马拉松 · 第 5 届' },
@@ -6,7 +6,12 @@ const fields = [
   { id: 'subtitle', label: '副标题', type: 'text', default: '从操场出发，绕过图书馆，再回到操场' },
   { id: 'cover', label: '路线图', type: 'image', default: '' },
   { id: 'body', label: '正文', type: 'text', default: '全程设三个补给点，关门时间 60 分钟。完赛者都可以领到一枚奖牌，不看名次。' },
-  { id: 'route', label: '补给点', type: 'text', default: '1.2km　操场东门\n2.8km　图书馆北侧\n4.1km　学生食堂门口' },
+  {
+    id: 'route',
+    label: '补给点',
+    type: 'list',
+    default: ['1.2km　操场东门', '2.8km　图书馆北侧', '4.1km　学生食堂门口'],
+  },
   { id: 'time', label: '开跑时间', type: 'text', default: '11 月 2 日 07:00' },
   { id: 'footer', label: '落款', type: 'text', default: '跑步社 · 校园马拉松' },
 ];
@@ -14,6 +19,7 @@ const fields = [
 function render(data) {
   const css = `
 ${IMAGE_CSS}
+${LIST_CSS}
 .run{min-height:100vh;background:#f2faf8;color:#0f3a38;padding:62px 24px 60px;
   background-image:repeating-linear-gradient(0deg, rgba(20,140,130,.06) 0 1px, transparent 1px 34px),
   radial-gradient(circle at 84% 6%, rgba(255,150,80,.18), transparent 46%)}
@@ -35,7 +41,8 @@ h1{font-size:clamp(44px,11vw,80px);font-weight:800;line-height:.94;letter-spacin
 .body p{margin:0 0 12px;text-indent:2em}
 .route{margin:26px 0 0;padding:20px 22px;border-radius:10px;background:#f2faf8;
   border-left:3px solid #14a08e}
-.route pre{margin:0;font-family:${SANS};font-size:14px;line-height:2.1;color:#28564f;white-space:pre-wrap}
+.route-list{margin:0;gap:6px}
+.route-list li{font-size:14px;line-height:2.1;color:#28564f}
 .time{margin:18px 0 0;font-size:14px;letter-spacing:.14em;color:#ff7a30;font-weight:700}
 footer{margin-top:26px;font-size:12px;letter-spacing:.24em;color:#5b807c}
 @media (max-width:640px){.wrap{padding:28px 20px 24px}}
@@ -49,7 +56,7 @@ footer{margin-top:26px;font-size:12px;letter-spacing:.24em;color:#5b807c}
   <div class="track"><i></i><i></i><i></i></div>
   <div class="cover">${imageSlot(data.cover, { alt: '路线图', tone: 'jade', ratio: '21 / 10' })}</div>
   <div class="body">${textLines(data.body)}</div>
-  <div class="route"><pre>${esc(data.route)}</pre></div>
+  <div class="route">${textList(data.route, { className: 'route-list' })}</div>
   <p class="time">${esc(data.time)}</p>
   <footer>${esc(data.footer)}</footer>
 </div></div>`;

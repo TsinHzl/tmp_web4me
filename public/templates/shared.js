@@ -52,6 +52,41 @@ export function imageList(sources, { alt = '', className = 'gallery', tone = 'br
   return `<div class="${className}" style="--gallery-columns:${columns}">${items || placeholder}</div>`;
 }
 
+/** 列表字段：值是可增删的字符串数组，空条目在渲染时丢弃。 */
+export function textList(items, { className = 'bullet-list' } = {}) {
+  const list = Array.isArray(items)
+    ? items.filter((item) => typeof item === 'string' && item.trim() !== '')
+    : [];
+  if (list.length === 0) return '';
+  return `<ul class="${esc(className)}">${list.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>`;
+}
+
+/** 数据字段：值由 {value,label} 行组成，缺值的行不渲染。 */
+export function statGrid(items, { className = 'stat-grid' } = {}) {
+  const list = Array.isArray(items)
+    ? items.filter((item) => item && (String(item.value ?? '').trim() !== '' || String(item.label ?? '').trim() !== ''))
+    : [];
+  if (list.length === 0) return '';
+  const cells = list
+    .map((item) => `<div class="stat"><b>${esc(item.value)}</b><span>${esc(item.label)}</span></div>`)
+    .join('');
+  return `<div class="${esc(className)}">${cells}</div>`;
+}
+
+/** 引用字段：值为 {text,cite}，正文为空时整块不渲染。 */
+export function quoteBlock(quote, { className = 'quote-block' } = {}) {
+  if (!quote || typeof quote.text !== 'string' || quote.text.trim() === '') return '';
+  const cite = typeof quote.cite === 'string' && quote.cite.trim() !== ''
+    ? `<figcaption>${esc(quote.cite)}</figcaption>`
+    : '';
+  return `<figure class="${esc(className)}"><blockquote>${textLines(quote.text)}</blockquote>${cite}</figure>`;
+}
+
+/** 配色字段：把选项值转成安全的 class 名，模板用它在容器上切换配色。 */
+export function themeClass(value) {
+  return /^[a-z0-9-]+$/.test(String(value ?? '')) ? `theme-${value}` : 'theme-default';
+}
+
 /** 多页站点共用的样式：纯 CSS :target 切换，预览与导出行为一致。 */
 export const PAGE_CSS = `
 .site-nav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:4px;padding:12px 20px;
@@ -138,4 +173,31 @@ div.img-slot span{padding:8px 14px;border:1px dashed rgba(255,255,255,.45);borde
   linear-gradient(120deg,#dfe7f0 0%,#f4f7fb 100%);color:rgba(40,60,80,.6)!important}
 .ph-cloud span{border-color:rgba(40,60,80,.3)!important}
 @media (max-width:640px){div.img-slot span{font-size:12px}}
+`;
+
+/** 列表字段的默认样式，配色依赖 currentColor 以适配深浅底色。 */
+export const LIST_CSS = `
+.bullet-list{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.bullet-list li{position:relative;padding-left:18px;font-size:15px;line-height:1.9}
+.bullet-list li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;
+  border-radius:50%;background:currentColor;opacity:.55}
+`;
+
+/** 数据字段的默认样式。 */
+export const STAT_CSS = `
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 0}
+.stat{display:grid;gap:4px;padding:16px;border-radius:8px;
+  background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.22)}
+.stat b{font-size:clamp(19px,3.6vw,26px);line-height:1.1;font-weight:700}
+.stat span{font-size:12.5px;letter-spacing:.06em;opacity:.72}
+@media (max-width:640px){.stat-grid{grid-template-columns:repeat(2,1fr)}.stat{padding:12px}}
+`;
+
+/** 引用字段的默认样式。 */
+export const QUOTE_CSS = `
+.quote-block{margin:26px 0 0;padding:18px 22px;border-left:3px solid rgba(127,127,127,.5);
+  background:rgba(127,127,127,.08)}
+.quote-block blockquote{margin:0;font-size:16.5px;line-height:2}
+.quote-block blockquote p{margin:0 0 8px}
+.quote-block figcaption{margin-top:10px;font-size:13px;letter-spacing:.1em;opacity:.7}
 `;

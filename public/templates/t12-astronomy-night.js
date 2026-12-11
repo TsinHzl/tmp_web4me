@@ -1,4 +1,4 @@
-import { esc, textLines, imageSlot, page, SANS, IMAGE_CSS } from './shared.js';
+import { esc, textLines, imageSlot, statGrid, textList, page, SANS, IMAGE_CSS, STAT_CSS, LIST_CSS } from './shared.js';
 
 const fields = [
   { id: 'eyebrow', label: '眉题', type: 'text', default: '天文社 · 观测夜' },
@@ -7,13 +7,25 @@ const fields = [
   { id: 'cover', label: '星野图', type: 'image', default: '' },
   { id: 'object', label: '观测目标', type: 'text', default: '猎户座大星云 · M42' },
   { id: 'body', label: '正文', type: 'text', default: '猎户座的腰带下方挂着剑，剑中央那一小团雾就是 M42。它距我们一千三百光年，你看到的光出发时，唐朝还没建立。' },
-  { id: 'tips', label: '观测提示', type: 'text', default: '关掉手机屏幕\n用余光看，不要直视\n带上暖和的外套' },
+  {
+    id: 'stats',
+    label: '观测数据',
+    type: 'stats',
+    default: [
+      { value: '1300', label: '光年距离' },
+      { value: '4.0', label: '星等' },
+      { value: '冬季', label: '最佳季节' },
+    ],
+  },
+  { id: 'tips', label: '观测提示', type: 'list', default: ['关掉手机屏幕', '用余光看，不要直视', '带上暖和的外套'] },
   { id: 'footer', label: '落款', type: 'text', default: '天文社 · 每月观测夜' },
 ];
 
 function render(data) {
   const css = `
 ${IMAGE_CSS}
+${STAT_CSS}
+${LIST_CSS}
 .sky{min-height:100vh;padding:70px 24px 66px;color:#dfe6f5;
   background:radial-gradient(circle at 50% 0%, rgba(70,104,190,.32), transparent 58%),
   linear-gradient(180deg,#050912 0%,#0b1430 55%,#050912 100%)}
@@ -40,7 +52,9 @@ h1{font-size:clamp(34px,8vw,56px);font-weight:600;letter-spacing:.1em;margin:0 0
 .body p{margin:0 0 14px;text-indent:2em}
 .tips{margin:32px 0 0;padding:22px 24px;border-radius:8px;background:rgba(120,156,232,.1);
   border:1px solid rgba(120,156,232,.28)}
-.tips pre{margin:0;font-family:${SANS};font-size:14.5px;line-height:2;color:#cfd9f2;white-space:pre-wrap}
+.tips-list{margin:0;gap:6px}
+.tips-list li{font-size:14.5px;line-height:2;color:#cfd9f2}
+.stat{border-color:rgba(120,156,232,.28);background:rgba(120,156,232,.1)}
 footer{margin-top:32px;font-size:12px;letter-spacing:.26em;color:#7b8cbb}
 @media (max-width:640px){.sheet{padding:32px 20px 28px}}
 `;
@@ -54,7 +68,8 @@ footer{margin-top:32px;font-size:12px;letter-spacing:.26em;color:#7b8cbb}
   <div class="target"><div class="orbit"></div><p>${esc(data.object)}</p></div>
   <div class="cover">${imageSlot(data.cover, { alt: '星野', tone: 'ink', ratio: '16 / 9' })}</div>
   <div class="body">${textLines(data.body)}</div>
-  <div class="tips"><pre>${esc(data.tips)}</pre></div>
+  ${statGrid(data.stats)}
+  <div class="tips">${textList(data.tips, { className: 'tips-list' })}</div>
   <footer>${esc(data.footer)}</footer>
 </div></div>`;
 

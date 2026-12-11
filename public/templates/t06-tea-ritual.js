@@ -1,4 +1,4 @@
-import { esc, textLines, imageSlot, page, SERIF, IMAGE_CSS } from './shared.js';
+import { esc, textLines, imageSlot, textList, quoteBlock, page, SERIF, IMAGE_CSS, LIST_CSS, QUOTE_CSS } from './shared.js';
 
 const fields = [
   { id: 'eyebrow', label: '眉题', type: 'text', default: '茶事 · 雅集邀请' },
@@ -6,6 +6,13 @@ const fields = [
   { id: 'lead', label: '导语', type: 'text', default: '水沸、温盏、投茶、注汤——四件事做完，人才算坐下来。' },
   { id: 'cover', label: '茶席图', type: 'image', default: '' },
   { id: 'body', label: '正文', type: 'text', default: '绿茶用八十度的水，乌龙要滚。汤色从浅到深，香气从清到沉，一泡三巡，味道是自己的。' },
+  {
+    id: 'setup',
+    label: '茶席清单',
+    type: 'list',
+    default: ['盖碗 · 一只', '公道杯 · 一只', '品茗杯 · 三只', '茶巾 · 一条'],
+  },
+  { id: 'quote', label: '茶语', type: 'quote', default: { text: '水沸如火，注汤如雨。', cite: '茶室札记' } },
   { id: 'time', label: '时间', type: 'text', default: '每周三 16:00—17:30' },
   { id: 'place', label: '地点', type: 'text', default: '图书馆三层 · 茶室' },
   { id: 'footer', label: '落款', type: 'text', default: '茶文化社' },
@@ -14,6 +21,8 @@ const fields = [
 function render(data) {
   const css = `
 ${IMAGE_CSS}
+${LIST_CSS}
+${QUOTE_CSS}
 .tea{min-height:100vh;background:#efe9df;color:#3d3227;padding:76px 24px 68px}
 .sheet{max-width:660px;margin:0 auto}
 .cup{width:104px;height:104px;margin:0 0 34px;border-radius:50%;
@@ -42,6 +51,8 @@ footer{margin-top:28px;font-size:12px;letter-spacing:.26em;color:#8e7a60}
   <p class="lead">${esc(data.lead)}</p>
   <div class="cover">${imageSlot(data.cover, { alt: '茶席', tone: 'bronze', ratio: '16 / 9' })}</div>
   <div class="body">${textLines(data.body)}</div>
+  ${textList(data.setup)}
+  ${quoteBlock(data.quote)}
   <div class="meta">
     <div><b>时间</b><span>${esc(data.time)}</span></div>
     <div><b>地点</b><span>${esc(data.place)}</span></div>

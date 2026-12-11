@@ -1,4 +1,7 @@
-import { esc, textLines, imageSlot, imageList, pageNav, page, SERIF, SANS, IMAGE_CSS, PAGE_CSS } from './shared.js';
+import {
+  esc, textLines, imageSlot, imageList, pageNav, quoteBlock, page,
+  SERIF, SANS, IMAGE_CSS, PAGE_CSS, QUOTE_CSS,
+} from './shared.js';
 
 const fields = [
   { id: 'siteTitle', label: '站点名称', type: 'text', default: '毕业季 · 三年而已' },
@@ -10,7 +13,12 @@ const fields = [
   { id: 'memoryIntro', label: '照片墙 · 导语', type: 'text', default: '按拍摄时间排列，最多十二张。' },
   { id: 'memoryGallery', label: '照片墙 · 图库', type: 'image-list', default: [], max: 12 },
   { id: 'wordsTitle', label: '留言 · 标题', type: 'text', default: '最后一句' },
-  { id: 'wordsBody', label: '留言 · 正文', type: 'text', default: '愿你走出半生，归来仍是少年。\n——高二（4）班全体' },
+  {
+    id: 'words',
+    label: '留言',
+    type: 'quote',
+    default: { text: '愿你走出半生，归来仍是少年。', cite: '高二（4）班全体' },
+  },
   { id: 'footer', label: '全站落款', type: 'text', default: '2025 届 · 毕业纪念' },
 ];
 
@@ -18,6 +26,7 @@ function render(data) {
   const css = `
 ${IMAGE_CSS}
 ${PAGE_CSS}
+${QUOTE_CSS}
 body{background:#141210;color:#f0e6d2;font-family:${SANS}}
 .site{max-width:880px;margin:0 auto;padding:0 22px 72px;
   background:radial-gradient(circle at 50% -6%, rgba(230,180,110,.16), transparent 58%)}
@@ -36,9 +45,11 @@ h2{font-family:${SERIF};font-size:clamp(22px,4.4vw,32px);letter-spacing:.12em;ma
 .film::after{right:0}
 .film .inner{padding:0 22px}
 .cover{padding:0 22px;margin:0 0 28px}
-.words{margin:0;padding:22px 24px;border-left:3px solid rgba(230,180,110,.6);
+.words{padding:0}
+.words-quote{margin:0;padding:22px 24px;border-left:3px solid rgba(230,180,110,.6);
   background:rgba(230,180,110,.07)}
-.words p{margin:0 0 8px;font-family:${SERIF};font-size:17px;line-height:2.1;color:#f0dfbe}
+.words-quote blockquote p{margin:0 0 8px;font-family:${SERIF};font-size:17px;line-height:2.1;color:#f0dfbe}
+.words-quote figcaption{color:#c9ab7c}
 footer{margin-top:52px;padding-top:20px;border-top:1px solid rgba(230,180,110,.24);
   text-align:center;font-size:12px;letter-spacing:.26em;color:#a08d6c}
 @media (max-width:640px){.site{padding:0 16px 56px}.page{padding-top:34px}}
@@ -63,7 +74,7 @@ ${pageNav([['p-home', '首页'], ['p-1', '照片墙'], ['p-2', '留言']])}
 
   <section class="page" id="p-2">
     <h2>${esc(data.wordsTitle)}</h2>
-    <div class="words">${textLines(data.wordsBody)}</div>
+    <div class="words">${quoteBlock(data.words, { className: 'words-quote' })}</div>
   </section>
 
   <footer>${esc(data.footer)}</footer>

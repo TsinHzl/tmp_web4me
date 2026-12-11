@@ -1,4 +1,4 @@
-import { esc, textLines, imageSlot, page, SANS, IMAGE_CSS } from './shared.js';
+import { esc, textLines, imageSlot, textList, quoteBlock, page, SANS, IMAGE_CSS, LIST_CSS, QUOTE_CSS } from './shared.js';
 
 const fields = [
   { id: 'index', label: '编号', type: 'text', default: 'M—07' },
@@ -6,13 +6,26 @@ const fields = [
   { id: 'subtitle', label: '副标题', type: 'text', default: '一个正方形的对角线，不能写成两个整数的比' },
   { id: 'cover', label: '配图', type: 'image', default: '' },
   { id: 'body', label: '正文', type: 'text', default: '公元前五世纪，毕达哥拉斯学派相信万物皆可化为整数之比。直到有人画出一个边长为 1 的正方形，量出了那条对角线。' },
-  { id: 'proof', label: '证明提要', type: 'text', default: '假设 √2 = p / q 且 p、q 互质。\n则 p² = 2q²，p 必为偶数，设 p = 2k。\n代入得 4k² = 2q²，即 q² = 2k²，q 也是偶数。\n这与 p、q 互质矛盾。' },
+  {
+    id: 'proof',
+    label: '证明提要',
+    type: 'list',
+    default: [
+      '假设 √2 = p / q 且 p、q 互质',
+      '则 p² = 2q²，p 必为偶数，设 p = 2k',
+      '代入得 4k² = 2q²，即 q² = 2k²，q 也是偶数',
+      '这与 p、q 互质矛盾',
+    ],
+  },
+  { id: 'quote', label: '题记', type: 'quote', default: { text: '数学是无穷的科学。', cite: '赫尔曼 · 外尔' } },
   { id: 'footer', label: '落款', type: 'text', default: '数学社 · 每周一题' },
 ];
 
 function render(data) {
   const css = `
 ${IMAGE_CSS}
+${LIST_CSS}
+${QUOTE_CSS}
 .page{min-height:100vh;background:#f4f4f2;color:#111;padding:60px 24px 58px;font-family:${SANS}}
 .wrap{max-width:820px;margin:0 auto}
 .top{display:flex;justify-content:space-between;align-items:baseline;
@@ -28,7 +41,8 @@ h1{font-size:clamp(38px,9vw,74px);font-weight:800;line-height:.94;letter-spacing
 .body p{margin:0 0 12px}
 .cover{margin:34px 0 0;border:1px solid #111;padding:0}
 .proof{margin:38px 0 0;padding:24px 0 0;border-top:2px solid #111}
-.proof pre{margin:0;font-family:${SANS};font-size:14.5px;line-height:2.1;color:#222;white-space:pre-wrap}
+.proof-list{margin:0;gap:6px}
+.proof-list li{font-size:14.5px;line-height:2.1;color:#222}
 footer{margin-top:36px;padding-top:14px;border-top:1px solid #ccc;font-size:12px;
   letter-spacing:.26em;color:#777;display:flex;justify-content:space-between}
 @media (max-width:720px){.grid{grid-template-columns:1fr}.body{column-count:1}}
@@ -46,7 +60,8 @@ footer{margin-top:36px;padding-top:14px;border-top:1px solid #ccc;font-size:12px
   </div>
   <div class="body">${textLines(data.body)}</div>
   <div class="cover">${imageSlot(data.cover, { alt: '数学配图', tone: 'cloud', ratio: '21 / 9' })}</div>
-  <div class="proof"><pre>${esc(data.proof)}</pre></div>
+  <div class="proof">${textList(data.proof, { className: 'proof-list' })}</div>
+  ${quoteBlock(data.quote)}
   <footer><span>${esc(data.title)}</span><span>证明提要</span></footer>
 </div></div>`;
 

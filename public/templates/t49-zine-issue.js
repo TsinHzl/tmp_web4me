@@ -1,4 +1,7 @@
-import { esc, textLines, imageSlot, page, SANS, IMAGE_CSS } from './shared.js';
+import {
+  esc, textLines, imageSlot, textList, quoteBlock, page,
+  SANS, IMAGE_CSS, LIST_CSS, QUOTE_CSS,
+} from './shared.js';
 
 const fields = [
   { id: 'issue', label: '期号', type: 'text', default: 'ISSUE 04' },
@@ -6,13 +9,26 @@ const fields = [
   { id: 'subtitle', label: '副标题', type: 'text', default: '关于那些没被记录的声音' },
   { id: 'cover', label: '封面图', type: 'image', default: '' },
   { id: 'body', label: '本期内容', type: 'text', default: '食堂的碗筷声、走廊的拖鞋声、晚自习最后一个走的人拉椅子的声音。这一期我们录了四十段。' },
-  { id: 'toc', label: '目录', type: 'text', default: 'P.02　录一段声音的方法\nP.06　十五个人的耳机歌单\nP.11　静音教室实验\nP.14　编辑部的话' },
+  {
+    id: 'toc',
+    label: '目录',
+    type: 'list',
+    default: ['P.02　录一段声音的方法', 'P.06　十五个人的耳机歌单', 'P.11　静音教室实验', 'P.14　编辑部的话'],
+  },
+  {
+    id: 'quote',
+    label: '刊首语',
+    type: 'quote',
+    default: { text: '我们录音的时候，才发现教室一直很吵。', cite: '编辑部' },
+  },
   { id: 'footer', label: '落款', type: 'text', default: '独立杂志社 · 手工油印' },
 ];
 
 function render(data) {
   const css = `
 ${IMAGE_CSS}
+${LIST_CSS}
+${QUOTE_CSS}
 .zine{min-height:100vh;background:#fffdf3;color:#141414;padding:56px 22px 58px;
   background-image:radial-gradient(circle, rgba(20,20,20,.1) 1px, transparent 1.2px);
   background-size:7px 7px}
@@ -29,7 +45,10 @@ h1{font-size:clamp(46px,13vw,104px);font-weight:900;line-height:.84;letter-spaci
 .body{font-size:15.5px;line-height:2;color:#262626;text-align:justify;column-count:2;column-gap:26px}
 .body p{margin:0 0 12px}
 .toc{margin:26px 0 0;padding:20px 22px;background:#ffd93d;border:2px solid #141414}
-.toc pre{margin:0;font-family:${SANS};font-size:13.5px;line-height:2.1;color:#1a1a1a;white-space:pre-wrap;font-weight:600}
+.toc-list{margin:0;gap:6px}
+.toc-list li{font-size:13.5px;line-height:2.1;color:#1a1a1a;font-weight:600}
+.quote-block{margin:24px 0 0;border-left:3px solid #141414;background:#fff7d6}
+.quote-block blockquote p{margin:0;font-size:15px;line-height:1.95;color:#1a1a1a}
 footer{margin-top:24px;padding-top:14px;border-top:2px solid #141414;
   font-size:12px;letter-spacing:.24em;font-weight:700;color:#4a4a4a}
 @media (max-width:640px){.inner{padding:26px 18px 22px}.body{column-count:1}
@@ -44,7 +63,8 @@ footer{margin-top:24px;padding-top:14px;border-top:2px solid #141414;
     <p class="subtitle">${esc(data.subtitle)}</p>
     <div class="cover">${imageSlot(data.cover, { alt: '封面', tone: 'cloud', ratio: '4 / 3' })}</div>
     <div class="body">${textLines(data.body)}</div>
-    <div class="toc"><pre>${esc(data.toc)}</pre></div>
+    ${quoteBlock(data.quote)}
+    <div class="toc">${textList(data.toc, { className: 'toc-list' })}</div>
     <footer>${esc(data.footer)}</footer>
   </div>
 </div></div>`;

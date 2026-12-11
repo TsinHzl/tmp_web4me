@@ -28,6 +28,14 @@ export async function loadTemplates(publicRoot) {
   return map;
 }
 
+const FIELD_TYPES = new Set(['text', 'image', 'image-list', 'list', 'stats', 'theme', 'quote']);
+
+const isString = (value) => typeof value === 'string';
+const isStringArray = (value) => Array.isArray(value) && value.every(isString);
+const isStatArray = (value) => Array.isArray(value)
+  && value.every((item) => item && isString(item.value) && isString(item.label));
+const isQuote = (value) => Boolean(value) && isString(value.text) && isString(value.cite);
+
 export function validateTemplateModule(mod) {
   const problems = [];
   if (!mod || typeof mod !== 'object') return ['不是对象'];
@@ -46,7 +54,7 @@ export function validateTemplateModule(mod) {
       if (typeof field.id !== 'string' || field.id === '') problems.push('字段 id 非法');
       if (ids.has(field.id)) problems.push(`字段 id 重复：${field.id}`);
       ids.add(field.id);
-      if (field.type !== 'text' && field.type !== 'image' && field.type !== 'image-list') {
+      if (!FIELD_TYPES.has(field.type)) {
         problems.push(`字段类型非法：${field.type}`);
       }
       if (typeof field.label !== 'string' || field.label === '') problems.push(`字段显示名非法：${field.id}`);
@@ -55,6 +63,19 @@ export function validateTemplateModule(mod) {
         if (field.max !== undefined && (!Number.isInteger(field.max) || field.max < 1)) {
           problems.push(`图库字段 max 必须是正整数：${field.id}`);
         }
+      } else if (field.type === 'list') {
+        if (!isStringArray(field.default)) problems.push(`列表字段默认值必须是字符串数组：${field.id}`);
+      } else if (field.type === 'stats') {
+        if (!isStatArray(field.default)) problems.push(`数据字段默认值必须是 {value,label} 数组：${field.id}`);
+      } else if (field.type === 'quote') {
+        if (!isQuote(field.default)) problems.push(`引用字段默认值必须是 {text,cite}：${field.id}`);
+      } else if (field.type === 'theme') {
+        const values = Array.isArray(field.options) ? field.options.map((option) => option?.value) : [];
+        if (values.length < 2) problems.push(`配色字段至少需要两个选项：${field.id}`);
+        if (values.some((value) => !isString(value) || !/^[a-z0-9-]+$/.test(value))) {
+          problems.push(`配色字段选项值必须是小写字母、数字或连字符：${field.id}`);
+        }
+        if (!values.includes(field.default)) problems.push(`配色字段默认值不在选项中：${field.id}`);
       } else if (field.default !== undefined && typeof field.default !== 'string') {
         problems.push(`字段默认值必须是字符串：${field.id}`);
       }
@@ -75,15 +96,30 @@ export function validateTemplateModule(mod) {
   return problems;
 }
 
+/**
+ * 生成字段默认值。数组与对象每次都新建，避免调用方改动污染模板默认值。
+ */
 export function defaultsOf(mod) {
   const data = {};
   for (const field of mod.fields) {
-    // 图库字段的值是数组，且每次调用都要给新数组，避免调用方改动污染默认值。
-    data[field.id] = field.type === 'image-list'
-      ? [...(Array.isArray(field.default) ? field.default : [])]
-      : (field.default ?? '');
+    data[field.id] = cloneDefault(field);
   }
   return data;
+}
+
+export function cloneDefault(field) {
+  switch (field.type) {
+    case 'image-list':
+    case 'list':
+      return [...(Array.isArray(field.default) ? field.default : [])];
+    case 'stats':
+      return (Array.isArray(field.default) ? field.default : [])
+        .map((item) => ({ value: String(item?.value ?? ''), label: String(item?.label ?? '') }));
+    case 'quote':
+      return { text: String(field.default?.text ?? ''), cite: String(field.default?.cite ?? '') };
+    default:
+      return field.default ?? '';
+  }
 }
 
 /**

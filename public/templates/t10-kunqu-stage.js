@@ -1,4 +1,4 @@
-import { esc, textLines, imageSlot, page, SERIF, IMAGE_CSS } from './shared.js';
+import { esc, textLines, imageSlot, textList, quoteBlock, page, SERIF, IMAGE_CSS, LIST_CSS, QUOTE_CSS } from './shared.js';
 
 const fields = [
   { id: 'eyebrow', label: '眉题', type: 'text', default: '昆曲 · 校园专场' },
@@ -6,6 +6,18 @@ const fields = [
   { id: 'subtitle', label: '副标题', type: 'text', default: '原来姹紫嫣红开遍，似这般都付与断井颓垣' },
   { id: 'cover', label: '剧照', type: 'image', default: '' },
   { id: 'body', label: '剧情简介', type: 'text', default: '杜丽娘游园归来，于梦中与柳梦梅相遇。一折戏不过三刻钟，唱腔里却压着一整个春天。' },
+  {
+    id: 'tunes',
+    label: '曲牌顺序',
+    type: 'list',
+    default: ['【绕池游】', '【步步娇】', '【皂罗袍】', '【好姐姐】'],
+  },
+  {
+    id: 'quote',
+    label: '唱词',
+    type: 'quote',
+    default: { text: '原来姹紫嫣红开遍，似这般都付与断井颓垣。', cite: '《牡丹亭 · 游园》' },
+  },
   { id: 'time', label: '演出时间', type: 'text', default: '12 月 20 日 19:00' },
   { id: 'place', label: '演出地点', type: 'text', default: '艺术楼 · 黑匣子剧场' },
   { id: 'footer', label: '落款', type: 'text', default: '校园戏曲社 · 昆曲组' },
@@ -14,6 +26,8 @@ const fields = [
 function render(data) {
   const css = `
 ${IMAGE_CSS}
+${LIST_CSS}
+${QUOTE_CSS}
 .stage{min-height:100vh;padding:72px 24px 66px;background:
   radial-gradient(600px 300px at 20% 0%, rgba(120,168,188,.22), transparent 60%),
   radial-gradient(700px 340px at 86% 92%, rgba(60,110,132,.24), transparent 62%),
@@ -48,6 +62,8 @@ footer{margin-top:30px;font-size:12px;letter-spacing:.26em;color:#7ea2b4}
   <div class="crease"></div>
   <div class="cover">${imageSlot(data.cover, { alt: '剧照', tone: 'ink', ratio: '21 / 10' })}</div>
   <div class="body">${textLines(data.body)}</div>
+  ${textList(data.tunes)}
+  ${quoteBlock(data.quote)}
   <div class="meta">
     <div><b>时间</b><span>${esc(data.time)}</span></div>
     <div><b>地点</b><span>${esc(data.place)}</span></div>

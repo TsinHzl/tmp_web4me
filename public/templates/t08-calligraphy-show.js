@@ -1,4 +1,4 @@
-import { esc, textLines, imageSlot, page, SERIF, IMAGE_CSS } from './shared.js';
+import { esc, textLines, imageSlot, textList, page, SERIF, IMAGE_CSS, LIST_CSS } from './shared.js';
 
 const fields = [
   { id: 'eyebrow', label: '眉题', type: 'text', default: '书法社 · 临帖展' },
@@ -7,12 +7,19 @@ const fields = [
   { id: 'cover', label: '作品图', type: 'image', default: '' },
   { id: 'body', label: '释文', type: 'text', default: '永和九年，岁在癸丑，暮春之初，会于会稽山阴之兰亭，修禊事也。' },
   { id: 'note', label: '创作说明', type: 'text', default: '临《兰亭序》第三遍，重点在提按与行气，行距仍偏紧。' },
+  {
+    id: 'points',
+    label: '临帖要点',
+    type: 'list',
+    default: ['提按 · 起笔三分力', '行气 · 字距小于行距', '章法 · 落款不压正文'],
+  },
   { id: 'footer', label: '落款', type: 'text', default: '校园艺术节 · 书法展区' },
 ];
 
 function render(data) {
   const css = `
 ${IMAGE_CSS}
+${LIST_CSS}
 .rubbing{min-height:100vh;background:#efe6d2;color:#1a1713;padding:64px 22px 60px;
   background-image:repeating-linear-gradient(0deg, rgba(120,96,60,.05) 0 1px, transparent 1px 26px)}
 .sheet{max-width:720px;margin:0 auto;position:relative;padding:40px 34px 34px;background:rgba(255,252,244,.72);
@@ -44,6 +51,7 @@ footer{margin-top:34px;font-size:12px;letter-spacing:.28em;color:#8a7350}
   <div class="cover">${imageSlot(data.cover, { alt: '书法作品', tone: 'ink', ratio: '4 / 3' })}</div>
   <div class="rubbing-text">${textLines(data.body)}</div>
   <div class="note">${textLines(data.note)}</div>
+  ${textList(data.points)}
   <div class="seal">临<br>池</div>
   <footer>${esc(data.footer)}</footer>
 </div></div>`;

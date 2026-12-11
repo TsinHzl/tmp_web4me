@@ -1,4 +1,4 @@
-import { esc, textLines, imageSlot, page, SANS, IMAGE_CSS } from './shared.js';
+import { esc, textLines, imageSlot, statGrid, page, SANS, IMAGE_CSS, STAT_CSS } from './shared.js';
 
 const fields = [
   { id: 'eyebrow', label: '眉题', type: 'text', default: '地理 · 气候单元' },
@@ -6,13 +6,23 @@ const fields = [
   { id: 'subtitle', label: '副标题', type: 'text', default: '1850—2024 年全球平均气温距平' },
   { id: 'cover', label: '配图', type: 'image', default: '' },
   { id: 'body', label: '正文', type: 'text', default: '条纹从蓝到红，每一根是一年。左边大半段是蓝的，右边三十年几乎全是红的，而且红得越来越深。' },
-  { id: 'facts', label: '关键数据', type: 'text', default: '1.55℃　2024 年相对工业化前升温\n10 个　有记录以来最热的年份里，前 10 名都在最近十年' },
+  {
+    id: 'stats',
+    label: '关键数据',
+    type: 'stats',
+    default: [
+      { value: '1.55℃', label: '2024 年升温' },
+      { value: '10 个', label: '最热年份包揽前 10' },
+      { value: '175 年', label: '观测记录跨度' },
+    ],
+  },
   { id: 'footer', label: '落款', type: 'text', default: '地理组 · 气候变化专题' },
 ];
 
 function render(data) {
   const css = `
 ${IMAGE_CSS}
+${STAT_CSS}
 .page{min-height:100vh;background:#fff6f1;color:#2b1a14;padding:64px 24px 60px;
   background-image:radial-gradient(circle at 82% 8%, rgba(214,72,32,.12), transparent 46%)}
 .wrap{max-width:760px;margin:0 auto}
@@ -37,9 +47,9 @@ h1{font-size:clamp(30px,6.6vw,50px);font-weight:800;letter-spacing:-.01em;line-h
   box-shadow:0 16px 36px rgba(143,47,16,.1)}
 .body{font-size:16px;line-height:2.05;color:#43291f;text-align:justify}
 .body p{margin:0 0 14px;text-indent:2em}
-.facts{margin:32px 0 0;padding:22px 24px;border-radius:8px;background:#fff;
-  border:1px solid rgba(143,47,16,.18)}
-.facts pre{margin:0;font-family:${SANS};font-size:14.5px;line-height:2.1;color:#5a3524;white-space:pre-wrap}
+.stat-grid{margin-top:32px}
+.stat{border-color:rgba(143,47,16,.18);background:#fff}
+.stat b{color:#8f2f10}
 footer{margin-top:34px;text-align:right;font-size:12px;letter-spacing:.26em;color:#a17a66}
 @media (max-width:640px){.stripes{height:84px}}
 `;
@@ -53,7 +63,7 @@ footer{margin-top:34px;text-align:right;font-size:12px;letter-spacing:.26em;colo
   <div class="axis"><span>1850</span><span>1900</span><span>1950</span><span>2000</span><span>2024</span></div>
   <div class="cover">${imageSlot(data.cover, { alt: '气候配图', tone: 'gold', ratio: '21 / 10' })}</div>
   <div class="body">${textLines(data.body)}</div>
-  <div class="facts"><pre>${esc(data.facts)}</pre></div>
+  ${statGrid(data.stats)}
   <footer>${esc(data.footer)}</footer>
 </div></div>`;
 

@@ -1,4 +1,7 @@
-import { esc, textLines, imageSlot, imageList, pageNav, page, SANS, IMAGE_CSS, PAGE_CSS } from './shared.js';
+import {
+  esc, textLines, imageSlot, imageList, pageNav, textList, page,
+  SANS, IMAGE_CSS, PAGE_CSS, LIST_CSS,
+} from './shared.js';
 
 const fields = [
   { id: 'siteTitle', label: '站点名称', type: 'text', default: '研学行程 · 三天两夜' },
@@ -7,9 +10,16 @@ const fields = [
   { id: 'homeCover', label: '首页 · 主图', type: 'image', default: '' },
   { id: 'homeBody', label: '首页 · 正文', type: 'text', default: '这次研学的主题是水系与聚落：为什么人在河边定居，又为什么离开。' },
   { id: 'routeTitle', label: '行程 · 标题', type: 'text', default: '三天路线' },
-  { id: 'd1', label: '第一天', type: 'text', default: 'Day 1　水库大坝 → 灌渠 → 宿营地' },
-  { id: 'd2', label: '第二天', type: 'text', default: 'Day 2　中游湿地 → 古渡口 → 老镇考察' },
-  { id: 'd3', label: '第三天', type: 'text', default: 'Day 3　旧码头 → 水质取样 → 返程' },
+  {
+    id: 'itinerary',
+    label: '每日行程',
+    type: 'list',
+    default: [
+      'Day 1　水库大坝 → 灌渠 → 宿营地',
+      'Day 2　中游湿地 → 古渡口 → 老镇考察',
+      'Day 3　旧码头 → 水质取样 → 返程',
+    ],
+  },
   { id: 'galleryTitle', label: '沿途影像 · 标题', type: 'text', default: '沿途影像' },
   { id: 'gallery', label: '沿途影像 · 图库', type: 'image-list', default: [], max: 12 },
   { id: 'notes', label: '注意事项', type: 'text', default: '全程徒步约 18 公里，需自备雨具与两天饮水。\n夜间禁止单独离营。' },
@@ -20,6 +30,7 @@ function render(data) {
   const css = `
 ${IMAGE_CSS}
 ${PAGE_CSS}
+${LIST_CSS}
 body{background:#eef2ec;color:#1d2a26;font-family:${SANS}}
 .site{max-width:900px;margin:0 auto;padding:0 22px 72px;
   background-image:repeating-radial-gradient(circle at 18% 12%, rgba(60,120,100,.07) 0 1px,
@@ -31,10 +42,10 @@ h2{font-size:clamp(22px,4.4vw,30px);font-weight:700;margin:0 0 14px;color:#1d4a3
 .lead{font-size:clamp(14px,2.6vw,17px);line-height:1.95;color:#4d6b62;margin:0 0 30px}
 .body{font-size:16px;line-height:2.05;color:#2c4640;text-align:justify}
 .body p{margin:0 0 14px}
-.route{margin:0 0 30px;padding:0;list-style:none;border-left:2px solid rgba(29,74,63,.35)}
-.route li{position:relative;padding:0 0 20px 22px;font-size:15px;line-height:1.9;color:#2f4b44}
-.route li::before{content:"";position:absolute;left:-6px;top:8px;width:10px;height:10px;
-  border-radius:50%;background:#2f6f5a;box-shadow:0 0 0 4px rgba(47,111,90,.16)}
+.route-list{margin:0 0 30px;gap:0;border-left:2px solid rgba(29,74,63,.35)}
+.route-list li{position:relative;padding:0 0 20px 22px;font-size:15px;line-height:1.9;color:#2f4b44}
+.route-list li::before{content:"";position:absolute;left:-6px;top:8px;width:10px;height:10px;
+  border-radius:50%;background:#2f6f5a;box-shadow:0 0 0 4px rgba(47,111,90,.16);opacity:1}
 .cover{padding:9px;background:#fff;border:1px solid rgba(29,74,63,.2);margin:0 0 28px}
 .notes{margin:26px 0 0;padding:20px 22px;background:rgba(47,111,90,.08);border-radius:8px;
   border:1px solid rgba(47,111,90,.24)}
@@ -57,11 +68,7 @@ ${pageNav([['p-home', '首页'], ['p-1', '行程'], ['p-2', '影像']])}
 
   <section class="page" id="p-1">
     <h2>${esc(data.routeTitle)}</h2>
-    <ul class="route">
-      <li>${esc(data.d1)}</li>
-      <li>${esc(data.d2)}</li>
-      <li>${esc(data.d3)}</li>
-    </ul>
+    ${textList(data.itinerary, { className: 'route-list' })}
     <div class="notes"><pre>${esc(data.notes)}</pre></div>
   </section>
 

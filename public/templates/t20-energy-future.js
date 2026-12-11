@@ -1,4 +1,4 @@
-import { esc, textLines, imageSlot, page, SANS, IMAGE_CSS } from './shared.js';
+import { esc, textLines, imageSlot, statGrid, page, SANS, IMAGE_CSS, STAT_CSS } from './shared.js';
 
 const fields = [
   { id: 'eyebrow', label: '眉题', type: 'text', default: '物理 · 能源单元' },
@@ -6,13 +6,23 @@ const fields = [
   { id: 'subtitle', label: '副标题', type: 'text', default: '每小时到达地表的太阳能，够全人类用一年' },
   { id: 'cover', label: '配图', type: 'image', default: '' },
   { id: 'body', label: '正文', type: 'text', default: '光伏板的效率从 6% 提到 22% 用了四十年。真正的瓶颈不在电池，而在储能与电网——太阳不会按用电高峰出勤。' },
-  { id: 'figures', label: '关键数字', type: 'text', default: '1000 W/m²　晴天地表辐照度\n22%　主流组件转换效率\n4 小时　锂电池储能可覆盖的晚高峰' },
+  {
+    id: 'stats',
+    label: '关键数字',
+    type: 'stats',
+    default: [
+      { value: '1000 W/m²', label: '晴天地表辐照度' },
+      { value: '22%', label: '主流组件效率' },
+      { value: '4 小时', label: '储能覆盖晚高峰' },
+    ],
+  },
   { id: 'footer', label: '落款', type: 'text', default: '物理组 · 能源未来专题' },
 ];
 
 function render(data) {
   const css = `
 ${IMAGE_CSS}
+${STAT_CSS}
 .page{min-height:100vh;padding:66px 24px 62px;color:#0d2b26;
   background:radial-gradient(circle at 84% 4%, rgba(64,190,160,.42), transparent 52%),
   radial-gradient(circle at 8% 88%, rgba(120,210,190,.35), transparent 48%),
@@ -32,9 +42,9 @@ h1{font-size:clamp(30px,6.6vw,50px);font-weight:800;letter-spacing:-.01em;margin
 .cover{padding:9px;background:#fff;border:1px solid rgba(24,120,100,.2);margin:0 0 26px;border-radius:8px}
 .body{font-size:15.5px;line-height:2.05;color:#1f5346;text-align:justify}
 .body p{margin:0 0 12px;text-indent:2em}
-.figures{margin:28px 0 0;padding:20px 22px;border-radius:10px;background:rgba(12,74,61,.06);
-  border:1px solid rgba(24,120,100,.2)}
-.figures pre{margin:0;font-family:${SANS};font-size:14px;line-height:2.05;color:#1b5f50;white-space:pre-wrap}
+.stat-grid{margin-top:28px}
+.stat{border-color:rgba(24,120,100,.2);background:rgba(255,255,255,.66)}
+.stat b{color:#0c4a3d}
 footer{margin-top:30px;font-size:12px;letter-spacing:.24em;color:#4d8577}
 @media (max-width:640px){.wrap{padding:28px 20px 24px}.panel{grid-template-columns:repeat(2,1fr)}}
 `;
@@ -47,7 +57,7 @@ footer{margin-top:30px;font-size:12px;letter-spacing:.24em;color:#4d8577}
   <div class="panel"><span></span><span></span><span></span></div>
   <div class="cover">${imageSlot(data.cover, { alt: '能源配图', tone: 'jade', ratio: '21 / 10' })}</div>
   <div class="body">${textLines(data.body)}</div>
-  <div class="figures"><pre>${esc(data.figures)}</pre></div>
+  ${statGrid(data.stats)}
   <footer>${esc(data.footer)}</footer>
 </div></div>`;
 

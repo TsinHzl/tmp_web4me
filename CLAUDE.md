@@ -36,11 +36,14 @@ sudo journalctl -u template-studio -f
 
 所以模板模块和 `shared.js` **顶层禁止访问 DOM**，模块内相对导入只写 `./shared.js`。每个模板 `export default { id, name, description, fields, render }`：
 
-- `fields` 元素为 `{id, label, type, default, max?}`，`type ∈ text | image | image-list`（`image-list` 的 default 是数组，`max` 默认 12）
+- `fields` 元素为 `{id, label, type, default, max?, options?}`，`type ∈ text | image | image-list | list | stats | quote | theme`
+  - `image-list` / `list`：`default` 是字符串数组（图库 `max` 默认 12）
+  - `stats`：`{value,label}[]`；`quote`：`{text,cite}`；`theme`：字符串，必须取自 `options[].value`（至少两项，值只能是 `[a-z0-9-]`）
 - `render(data)` 必须返回 `<!DOCTYPE html>` 开头的完整文档，统一经 `shared.js` 的 `page({title, fontStack, css, body})`
-- 复用 `esc / textLines / imageSlot / imageList / pageNav / PAGE_CSS / IMAGE_CSS`；图片槽位无图时用纯 CSS 占位纹理，与有图时同尺寸（导出不跳动）
+- 渲染复用 `esc / textLines / imageSlot / imageList / textList / statGrid / quoteBlock / themeClass / pageNav`，配套 CSS 常量 `IMAGE_CSS / PAGE_CSS / LIST_CSS / STAT_CSS / QUOTE_CSS`；图片槽位无图时用纯 CSS 占位纹理，与有图时同尺寸（导出不跳动）
+- 编辑器按类型分派控件（`editor.js` 的 `buildListField / buildStatsField / buildThemeField / buildQuoteField`），默认值克隆与校验在 `server/templates.js`；新增字段类型必须同时更新这两处与 `check-templates.js`
 
-新增模板 = 新建 `tNN-*.js` + 在 `registry.js` 数组追加。**`scripts/check-templates.js` 硬编码断言模板数为 50**，README 里同处数字也要同步改。
+新增模板 = 新建 `tNN-*.js` + 在 `registry.js` 数组追加。**`scripts/check-templates.js` 硬编码断言模板数为 50**，README 里同处数字也要同步改；它还逐字段断言「换值后必须出现在渲染结果里」，避免声明了却不渲染的字段。
 
 多页模板：`pageNav([['p-home', '首页'], ...])` + 若干 `<section class="page" id="p-...">`，必须有 `p-home`；切页纯 CSS `:target` / `body:has(...)`，不写 JS；check 脚本校验 nav 的 href 与 section id 一一对应。
 

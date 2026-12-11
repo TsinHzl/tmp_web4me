@@ -24,13 +24,26 @@ const state = { data: {} };
 let renderTimer = null;
 let previewUrl = null;
 
+const cloneDefault = (field) => {
+  switch (field.type) {
+    case 'image-list':
+    case 'list':
+      return [...(Array.isArray(field.default) ? field.default : [])];
+    case 'stats':
+      return (Array.isArray(field.default) ? field.default : [])
+        .map((item) => ({ value: String(item?.value ?? ''), label: String(item?.label ?? '') }));
+    case 'quote':
+      return { text: String(field.default?.text ?? ''), cite: String(field.default?.cite ?? '') };
+    default:
+      return field.default ?? '';
+  }
+};
+
 function defaults() {
   const data = {};
   for (const field of template.fields) {
-    // 图库字段的值是数组，每次重置都给新数组，避免与模板默认值共享引用。
-    data[field.id] = field.type === 'image-list'
-      ? [...(Array.isArray(field.default) ? field.default : [])]
-      : (field.default ?? '');
+    // 数组与对象每次都新建，避免重置时与模板默认值共享引用。
+    data[field.id] = cloneDefault(field);
   }
   return data;
 }
@@ -54,6 +67,16 @@ function scheduleRender() {
   renderTimer = setTimeout(renderPreview, 120);
 }
 
+const FIELD_TYPE_LABELS = {
+  text: '文字',
+  image: '图片',
+  'image-list': '图库',
+  list: '列表',
+  stats: '数据',
+  theme: '配色',
+  quote: '引用',
+};
+
 function buildFields() {
   for (const field of template.fields) {
     const item = document.createElement('div');
@@ -69,7 +92,7 @@ function buildFields() {
 
     const type = document.createElement('span');
     type.className = 'field-type';
-    type.textContent = field.type === 'image-list' ? '图库' : field.type === 'image' ? '图片' : '文字';
+    type.textContent = FIELD_TYPE_LABELS[field.type] ?? '文字';
 
     head.append(label, type);
     item.append(head);
@@ -78,6 +101,14 @@ function buildFields() {
       item.append(buildImageListField(field));
     } else if (field.type === 'image') {
       item.append(buildImageField(field));
+    } else if (field.type === 'list') {
+      item.append(buildListField(field));
+    } else if (field.type === 'stats') {
+      item.append(buildStatsField(field));
+    } else if (field.type === 'theme') {
+      item.append(buildThemeField(field));
+    } else if (field.type === 'quote') {
+      item.append(buildQuoteField(field));
     } else {
       item.append(buildTextField(field));
     }
@@ -275,6 +306,202 @@ function buildImageListField(field) {
 
   wrap.append(list, controls, error);
   refresh();
+  return wrap;
+}
+
+/** 列表字段：可增删的文本条目，值为字符串数组。 */
+function buildListField(field) {
+  const wrap = document.createElement('div');
+  wrap.className = 'list-field';
+
+  const rows = document.createElement('div');
+  rows.className = 'list-rows';
+
+  const add = document.createElement('button');
+  add.className = 'btn btn-ghost btn-sm';
+  add.type = 'button';
+
+  const items = () => (Array.isArray(state.data[field.id]) ? state.data[field.id] : []);
+
+  const refresh = () => {
+    const list = items();
+    rows.replaceChildren();
+    list.forEach((value, index) => {
+      const row = document.createElement('div');
+      row.className = 'list-row';
+
+      const input = document.createElement('textarea');
+      input.className = 'textarea textarea-sm';
+      input.rows = 1;
+      input.value = value;
+      input.placeholder = `第 ${index + 1} 条`;
+      input.addEventListener('input', () => {
+        state.data[field.id] = items().map((entry, i) => (i === index ? input.value : entry));
+        scheduleRender();
+      });
+
+      const remove = document.createElement('button');
+      remove.className = 'row-remove';
+      remove.type = 'button';
+      remove.textContent = '✕';
+      remove.setAttribute('aria-label', `删除第 ${index + 1} 条`);
+      remove.addEventListener('click', () => {
+        // 不可变更新：删除后得到新数组，避免直接改动原数组。
+        state.data[field.id] = items().filter((_, i) => i !== index);
+        refresh();
+        scheduleRender();
+      });
+
+      row.append(input, remove);
+      rows.append(row);
+    });
+    add.textContent = list.length === 0 ? '添加第一条' : '添加条目';
+  };
+
+  add.addEventListener('click', () => {
+    state.data[field.id] = [...items(), ''];
+    refresh();
+    scheduleRender();
+  });
+
+  refresh();
+  wrap.append(rows, add);
+  return wrap;
+}
+
+/** 数据字段：可增删的「数值 + 说明」行，值为 {value,label} 数组。 */
+function buildStatsField(field) {
+  const wrap = document.createElement('div');
+  wrap.className = 'list-field';
+
+  const rows = document.createElement('div');
+  rows.className = 'list-rows';
+
+  const add = document.createElement('button');
+  add.className = 'btn btn-ghost btn-sm';
+  add.type = 'button';
+
+  const items = () => (Array.isArray(state.data[field.id]) ? state.data[field.id] : []);
+
+  const refresh = () => {
+    const list = items();
+    rows.replaceChildren();
+    list.forEach((item, index) => {
+      const row = document.createElement('div');
+      row.className = 'stat-row';
+
+      const value = document.createElement('input');
+      value.className = 'input';
+      value.value = item?.value ?? '';
+      value.placeholder = '数值';
+
+      const label = document.createElement('input');
+      label.className = 'input';
+      label.value = item?.label ?? '';
+      label.placeholder = '说明';
+
+      const update = (key) => (event) => {
+        state.data[field.id] = items().map((entry, i) => (
+          i === index ? { ...entry, [key]: event.target.value } : entry
+        ));
+        scheduleRender();
+      };
+      value.addEventListener('input', update('value'));
+      label.addEventListener('input', update('label'));
+
+      const remove = document.createElement('button');
+      remove.className = 'row-remove';
+      remove.type = 'button';
+      remove.textContent = '✕';
+      remove.setAttribute('aria-label', `删除第 ${index + 1} 行`);
+      remove.addEventListener('click', () => {
+        state.data[field.id] = items().filter((_, i) => i !== index);
+        refresh();
+        scheduleRender();
+      });
+
+      row.append(value, label, remove);
+      rows.append(row);
+    });
+    add.textContent = list.length === 0 ? '添加第一行' : '添加一行';
+  };
+
+  add.addEventListener('click', () => {
+    state.data[field.id] = [...items(), { value: '', label: '' }];
+    refresh();
+    scheduleRender();
+  });
+
+  refresh();
+  wrap.append(rows, add);
+  return wrap;
+}
+
+/** 配色字段：从 options 里单选一套配色，直播预览。 */
+function buildThemeField(field) {
+  const wrap = document.createElement('div');
+  wrap.className = 'theme-picker';
+  const options = Array.isArray(field.options) ? field.options : [];
+  const buttons = [];
+
+  const sync = () => {
+    for (const button of buttons) {
+      const active = button.dataset.value === state.data[field.id];
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    }
+  };
+
+  for (const option of options) {
+    const button = document.createElement('button');
+    button.className = 'theme-option';
+    button.type = 'button';
+    button.dataset.value = option.value;
+    button.textContent = option.label ?? option.value;
+    button.addEventListener('click', () => {
+      state.data[field.id] = option.value;
+      sync();
+      scheduleRender();
+    });
+    buttons.push(button);
+    wrap.append(button);
+  }
+
+  sync();
+  return wrap;
+}
+
+/** 引用字段：引用正文 + 出处，值为 {text,cite}。 */
+function buildQuoteField(field) {
+  const wrap = document.createElement('div');
+  wrap.className = 'quote-field';
+
+  const current = () => (
+    state.data[field.id] && typeof state.data[field.id] === 'object'
+      ? state.data[field.id]
+      : { text: '', cite: '' }
+  );
+
+  const text = document.createElement('textarea');
+  text.className = 'textarea';
+  text.rows = 3;
+  text.value = current().text;
+  text.placeholder = '引用正文';
+  text.addEventListener('input', () => {
+    state.data[field.id] = { ...current(), text: text.value };
+    scheduleRender();
+  });
+
+  const cite = document.createElement('input');
+  cite.className = 'input';
+  cite.value = current().cite;
+  cite.placeholder = '出处，如 404 室';
+  cite.addEventListener('input', () => {
+    state.data[field.id] = { ...current(), cite: cite.value };
+    scheduleRender();
+  });
+
+  wrap.append(text, cite);
   return wrap;
 }
 

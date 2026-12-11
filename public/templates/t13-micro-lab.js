@@ -1,11 +1,30 @@
-import { esc, textLines, imageSlot, page, SANS, IMAGE_CSS } from './shared.js';
+import { esc, textLines, imageSlot, statGrid, textList, page, SANS, IMAGE_CSS, STAT_CSS, LIST_CSS } from './shared.js';
 
 const fields = [
   { id: 'eyebrow', label: '眉题', type: 'text', default: '生物实验 · 记录' },
   { id: 'title', label: '主标题', type: 'text', default: '培养皿里的三天' },
   { id: 'subtitle', label: '副标题', type: 'text', default: '菌落从针尖大长成一张地图' },
   { id: 'cover', label: '显微图', type: 'image', default: '' },
-  { id: 'method', label: '方法', type: 'text', default: '取样位置：食堂后门把手、手机屏幕、洗手前后指腹。\n培养基：LB 固体平板，37℃ 恒温。\n观察：每 12 小时记录一次菌落数量与形态。' },
+  {
+    id: 'stats',
+    label: '实验数据',
+    type: 'stats',
+    default: [
+      { value: '3', label: '取样位置' },
+      { value: '37℃', label: '培养温度' },
+      { value: '72h', label: '观察时长' },
+    ],
+  },
+  {
+    id: 'steps',
+    label: '实验方法',
+    type: 'list',
+    default: [
+      '取样位置：食堂后门把手、手机屏幕、洗手前后指腹',
+      '培养基：LB 固体平板，37℃ 恒温',
+      '观察：每 12 小时记录一次菌落数量与形态',
+    ],
+  },
   { id: 'body', label: '结论', type: 'text', default: '洗手前后菌落数量相差近十倍；手机屏幕的菌落颜色最深、边缘最不规则。' },
   { id: 'footer', label: '落款', type: 'text', default: '高二生物兴趣小组' },
 ];
@@ -13,6 +32,8 @@ const fields = [
 function render(data) {
   const css = `
 ${IMAGE_CSS}
+${STAT_CSS}
+${LIST_CSS}
 .lab{min-height:100vh;background:#f2f7f8;color:#12333c;padding:66px 24px 62px}
 .dish{max-width:700px;margin:0 auto;border:1px solid rgba(24,110,124,.26);background:#fff;
   box-shadow:0 20px 46px rgba(18,80,92,.12)}
@@ -31,7 +52,9 @@ h1{font-size:clamp(28px,6vw,44px);font-weight:700;letter-spacing:.02em;margin:0 
 .colony span:nth-child(4n){background:radial-gradient(circle at 38% 34%, #f6efe0, #b08a3e 70%);opacity:.85}
 .cover{padding:8px;background:#f5fafa;border:1px solid rgba(24,110,124,.2);margin:0 0 28px}
 .method{margin:0 0 26px;padding:18px 20px;border-left:3px solid #1c6f7c;background:#f4fafb}
-.method pre{margin:0;font-family:${SANS};font-size:14px;line-height:2.05;color:#28525c;white-space:pre-wrap}
+.steps-list{margin:0;gap:6px}
+.steps-list li{font-size:14px;line-height:2.05;color:#28525c}
+.stat{border-color:rgba(24,110,124,.24);background:#f4fafb}
 .body{font-size:15.5px;line-height:2.05;color:#234b55;text-align:justify}
 .body p{margin:0 0 12px;text-indent:2em}
 footer{padding:18px 28px;border-top:1px solid rgba(24,110,124,.18);font-size:12px;
@@ -47,7 +70,8 @@ footer{padding:18px 28px;border-top:1px solid rgba(24,110,124,.18);font-size:12p
     <p class="subtitle">${esc(data.subtitle)}</p>
     <div class="colony"><span></span><span></span><span></span><span></span><span></span><span></span></div>
     <div class="cover">${imageSlot(data.cover, { alt: '显微照片', tone: 'jade', ratio: '16 / 10' })}</div>
-    <div class="method"><pre>${esc(data.method)}</pre></div>
+    ${statGrid(data.stats)}
+    <div class="method">${textList(data.steps, { className: 'steps-list' })}</div>
     <div class="body">${textLines(data.body)}</div>
   </div>
   <footer>${esc(data.footer)}</footer>

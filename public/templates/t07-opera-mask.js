@@ -1,4 +1,7 @@
-import { esc, textLines, imageSlot, imageList, pageNav, page, SERIF, SANS, IMAGE_CSS, PAGE_CSS } from './shared.js';
+import {
+  esc, textLines, imageSlot, imageList, pageNav, statGrid, textList, page,
+  SERIF, SANS, IMAGE_CSS, PAGE_CSS, STAT_CSS, LIST_CSS,
+} from './shared.js';
 
 const fields = [
   { id: 'siteTitle', label: '站点名称', type: 'text', default: '戏曲脸谱 · 赏析' },
@@ -6,6 +9,22 @@ const fields = [
   { id: 'homeLead', label: '首页 · 导语', type: 'text', default: '红表忠勇，黑表刚直，白表奸诈——颜色先开口，人物才登场。' },
   { id: 'homeCover', label: '首页 · 主图', type: 'image', default: '' },
   { id: 'homeBody', label: '首页 · 正文', type: 'text', default: '脸谱不是化妆，是说明书。观众隔着二十排也能一眼认出这一位是谁。' },
+  {
+    id: 'stats',
+    label: '首页 · 数据看板',
+    type: 'stats',
+    default: [
+      { value: '12', label: '常见脸谱' },
+      { value: '3', label: '大色系' },
+      { value: '200+', label: '年舞台史' },
+    ],
+  },
+  {
+    id: 'colors',
+    label: '脸谱图谱 · 颜色寓意',
+    type: 'list',
+    default: ['红 · 忠勇', '黑 · 刚直', '白 · 奸诈', '金 · 神佛'],
+  },
   { id: 'faceTitle', label: '脸谱图谱 · 标题', type: 'text', default: '脸谱图谱' },
   { id: 'faceIntro', label: '脸谱图谱 · 导语', type: 'text', default: '把收集到的脸谱照片放进来，最多十二张。' },
   { id: 'faceGallery', label: '脸谱图谱 · 图库', type: 'image-list', default: [], max: 12 },
@@ -18,6 +37,8 @@ function render(data) {
   const css = `
 ${IMAGE_CSS}
 ${PAGE_CSS}
+${STAT_CSS}
+${LIST_CSS}
 body{background:#120e0d;color:#efe2cb;font-family:${SANS}}
 .site{max-width:880px;margin:0 auto;padding:0 22px 72px;
   background:radial-gradient(circle at 50% -6%, rgba(200,58,42,.2), transparent 58%)}
@@ -49,12 +70,14 @@ ${pageNav([['p-home', '首页'], ['p-1', '脸谱图谱'], ['p-2', '剧目']])}
     <div class="mask-row"><span></span><span></span><span></span></div>
     <div class="cover">${imageSlot(data.homeCover, { alt: '脸谱主图', tone: 'red', ratio: '21 / 10' })}</div>
     <div class="body">${textLines(data.homeBody)}</div>
+    ${statGrid(data.stats)}
   </section>
 
   <section class="page" id="p-1">
     <h2>${esc(data.faceTitle)}</h2>
     <p class="lead">${esc(data.faceIntro)}</p>
     ${imageList(data.faceGallery, { alt: '脸谱', tone: 'red', ratio: '1 / 1', columns: 3 })}
+    ${textList(data.colors)}
   </section>
 
   <section class="page" id="p-2">

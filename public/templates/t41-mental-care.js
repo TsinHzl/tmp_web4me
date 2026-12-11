@@ -1,4 +1,4 @@
-import { esc, textLines, imageSlot, page, SANS, IMAGE_CSS } from './shared.js';
+import { esc, textLines, imageSlot, textList, themeClass, page, SANS, IMAGE_CSS, LIST_CSS } from './shared.js';
 
 const fields = [
   { id: 'eyebrow', label: '眉题', type: 'text', default: '心理健康月 · 学生发展中心' },
@@ -6,13 +6,26 @@ const fields = [
   { id: 'subtitle', label: '副标题', type: 'text', default: '累的时候，把这句话读一遍' },
   { id: 'cover', label: '配图', type: 'image', default: '' },
   { id: 'body', label: '正文', type: 'text', default: '心理健康不是一直开心，是能分辨自己现在是什么状态，并且知道可以找谁说话。' },
-  { id: 'channels', label: '求助渠道', type: 'text', default: '心理老师办公室　周一至周五 12:30—13:30\n心理热线　400-161-9995\n树洞信箱　教学楼一层西侧' },
+  {
+    id: 'channels',
+    label: '求助渠道',
+    type: 'list',
+    default: ['心理老师办公室　周一至周五 12:30—13:30', '心理热线　400-161-9995', '树洞信箱　教学楼一层西侧'],
+  },
+  {
+    id: 'theme',
+    label: '配色',
+    type: 'theme',
+    default: 'sage',
+    options: [{ value: 'sage', label: '鼠尾草' }, { value: 'sand', label: '暖沙' }],
+  },
   { id: 'footer', label: '落款', type: 'text', default: '学生发展中心 · 心理健康组' },
 ];
 
 function render(data) {
   const css = `
 ${IMAGE_CSS}
+${LIST_CSS}
 .care{min-height:100vh;background:#eef1ea;color:#2c3530;padding:68px 24px 64px;
   background-image:radial-gradient(circle at 84% 8%, rgba(140,168,150,.34), transparent 48%),
   radial-gradient(circle at 6% 90%, rgba(186,170,150,.3), transparent 46%)}
@@ -32,20 +45,26 @@ h1{font-size:clamp(30px,6.6vw,48px);font-weight:600;letter-spacing:.02em;line-he
 .body p{margin:0 0 14px;text-indent:2em}
 .channels{margin:28px 0 0;padding:22px 24px;border-radius:14px;background:#eaf0e9;
   border:1px solid rgba(125,149,136,.32)}
-.channels pre{margin:0;font-family:${SANS};font-size:14px;line-height:2.2;color:#41544a;white-space:pre-wrap}
+.channels-list{margin:0;gap:6px}
+.channels-list li{font-size:14px;line-height:2.2;color:#41544a}
+.theme-sand{background:#f3ede4;
+  background-image:radial-gradient(circle at 84% 8%, rgba(190,160,120,.32), transparent 48%),
+  radial-gradient(circle at 6% 90%, rgba(200,170,140,.28), transparent 46%)}
+.theme-sand .wrap{background:#fcf7ef}
+.theme-sand .channels{background:#f2e8da;border-color:rgba(170,140,100,.32)}
 footer{margin-top:28px;font-size:12px;letter-spacing:.24em;color:#8ba396}
 @media (max-width:640px){.wrap{padding:30px 20px 26px}}
 `;
 
   const body = `
-<div class="care"><div class="wrap">
+<div class="care ${themeClass(data.theme)}"><div class="wrap">
   <p class="eyebrow">${esc(data.eyebrow)}</p>
   <h1>${esc(data.title)}</h1>
   <p class="subtitle">${esc(data.subtitle)}</p>
   <div class="breath"><span></span><i></i><span></span></div>
   <div class="cover">${imageSlot(data.cover, { alt: '心理健康', tone: 'jade', ratio: '16 / 9' })}</div>
   <div class="body">${textLines(data.body)}</div>
-  <div class="channels"><pre>${esc(data.channels)}</pre></div>
+  <div class="channels">${textList(data.channels, { className: 'channels-list' })}</div>
   <footer>${esc(data.footer)}</footer>
 </div></div>`;
 

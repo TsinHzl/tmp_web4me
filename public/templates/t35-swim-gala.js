@@ -1,4 +1,4 @@
-import { esc, textLines, imageSlot, page, SANS, IMAGE_CSS } from './shared.js';
+import { esc, textLines, imageSlot, textList, page, SANS, IMAGE_CSS, LIST_CSS } from './shared.js';
 
 const fields = [
   { id: 'eyebrow', label: '眉题', type: 'text', default: '校游泳锦标赛 · 决赛日' },
@@ -6,7 +6,12 @@ const fields = [
   { id: 'subtitle', label: '副标题', type: 'text', default: '50 米自由泳，出发到触壁大约 26 秒' },
   { id: 'cover', label: '现场照片', type: 'image', default: '' },
   { id: 'body', label: '正文', type: 'text', default: '决赛名单在检录处公布，按预赛成绩分道。每项取前六名，破校纪录另计。' },
-  { id: 'events', label: '比赛项目', type: 'text', default: '50m 自由泳　100m 自由泳\n50m 蛙泳　100m 蛙泳\n4×50m 混合接力' },
+  {
+    id: 'events',
+    label: '比赛项目',
+    type: 'list',
+    default: ['50m 自由泳', '100m 自由泳', '50m 蛙泳', '100m 蛙泳', '4×50m 混合接力'],
+  },
   { id: 'time', label: '时间', type: 'text', default: '6 月 14 日 13:30' },
   { id: 'place', label: '地点', type: 'text', default: '市游泳馆 · 标准池' },
   { id: 'footer', label: '落款', type: 'text', default: '体育组 · 游泳队' },
@@ -15,6 +20,7 @@ const fields = [
 function render(data) {
   const css = `
 ${IMAGE_CSS}
+${LIST_CSS}
 .pool{min-height:100vh;background:#f0fbff;color:#08344a;padding:62px 24px 60px;
   background-image:repeating-linear-gradient(0deg, rgba(20,140,190,.1) 0 2px, transparent 2px 30px),
   radial-gradient(circle at 84% 4%, rgba(90,210,240,.35), transparent 46%)}
@@ -33,7 +39,8 @@ h1{font-size:clamp(32px,7.4vw,54px);font-weight:700;letter-spacing:.04em;margin:
 .body p{margin:0 0 12px;text-indent:2em}
 .events{margin:26px 0 0;padding:20px 22px;border-radius:12px;background:#f2fbff;
   border:1px solid rgba(20,140,190,.24)}
-.events pre{margin:0;font-family:${SANS};font-size:14px;line-height:2.1;color:#1d4c62;white-space:pre-wrap}
+.events-list{margin:0;gap:6px}
+.events-list li{font-size:14px;line-height:2.1;color:#1d4c62}
 .when{display:flex;flex-wrap:wrap;gap:20px;margin:20px 0 0;font-size:14px;color:#0d6e92;letter-spacing:.1em}
 footer{margin-top:26px;font-size:12px;letter-spacing:.24em;color:#557f92}
 @media (max-width:640px){.wrap{padding:28px 20px 24px}}
@@ -47,7 +54,7 @@ footer{margin-top:26px;font-size:12px;letter-spacing:.24em;color:#557f92}
   <div class="waves"><span></span><span></span><span></span></div>
   <div class="cover">${imageSlot(data.cover, { alt: '比赛现场', tone: 'cloud', ratio: '21 / 10' })}</div>
   <div class="body">${textLines(data.body)}</div>
-  <div class="events"><pre>${esc(data.events)}</pre></div>
+  <div class="events">${textList(data.events, { className: 'events-list' })}</div>
   <div class="when"><span>${esc(data.time)}</span><span>${esc(data.place)}</span></div>
   <footer>${esc(data.footer)}</footer>
 </div></div>`;

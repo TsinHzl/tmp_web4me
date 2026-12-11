@@ -1,11 +1,23 @@
-import { esc, textLines, imageSlot, page, SERIF, SANS, IMAGE_CSS } from './shared.js';
+import { esc, textLines, imageSlot, textList, themeClass, page, SERIF, SANS, IMAGE_CSS, LIST_CSS } from './shared.js';
 
 const fields = [
   { id: 'eyebrow', label: '眉题', type: 'text', default: '元宵 · 灯谜会' },
   { id: 'title', label: '主标题', type: 'text', default: '上元灯火' },
   { id: 'subtitle', label: '副标题', type: 'text', default: '猜中三条，换一盏兔子灯' },
   { id: 'cover', label: '主图', type: 'image', default: '' },
-  { id: 'riddle', label: '灯谜', type: 'text', default: '有面没有口，有脚没有手，虽有四只脚，自己不会走。\n（打一物）' },
+  {
+    id: 'riddles',
+    label: '灯谜',
+    type: 'list',
+    default: ['有面没有口，有脚没有手——打一物', '白天草里住，晚上空中游——打一昆虫'],
+  },
+  {
+    id: 'palette',
+    label: '灯色',
+    type: 'theme',
+    default: 'red',
+    options: [{ value: 'red', label: '朱红' }, { value: 'gold', label: '鎏金' }],
+  },
   { id: 'body', label: '说明', type: 'text', default: '灯谜写在绢灯的内侧，光透过纸背才看得见。' },
   { id: 'time', label: '时间', type: 'text', default: '正月十五 18:30' },
   { id: 'place', label: '地点', type: 'text', default: '操场东侧 · 灯廊' },
@@ -15,6 +27,7 @@ const fields = [
 function render(data) {
   const css = `
 ${IMAGE_CSS}
+${LIST_CSS}
 .night{min-height:100vh;padding:70px 22px 66px;background:
   radial-gradient(circle at 50% -12%, rgba(255,196,120,.28), transparent 58%),
   radial-gradient(circle at 14% 78%, rgba(255,168,96,.16), transparent 46%),
@@ -38,6 +51,13 @@ h1{font-family:${SERIF};font-size:clamp(34px,8vw,58px);letter-spacing:.2em;margi
   padding:26px 20px;margin:0 0 26px;border-top:1px solid rgba(255,196,120,.36);
   border-bottom:1px solid rgba(255,196,120,.36);color:#fff3da}
 .riddle p{margin:0 0 6px}
+.riddle-list{margin:0;gap:10px;text-align:left;justify-items:start}
+.riddle-list li{padding-left:20px}
+.theme-gold .night{background:
+  radial-gradient(circle at 50% -12%, rgba(255,222,140,.32), transparent 58%),
+  linear-gradient(180deg,#5a3d07 0%,#7a5410 48%,#33230a 100%)}
+.theme-gold .stage{background:rgba(46,32,6,.46);border-color:rgba(255,222,140,.4)}
+.theme-gold .lanterns span{background:radial-gradient(circle at 50% 40%, rgba(255,236,180,.95), rgba(214,150,42,.9) 70%)}
 .body{font-size:15px;line-height:2;color:#f0cba0;margin:0 0 28px;text-align:justify}
 .body p{margin:0 0 10px}
 .when{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;font-size:14.5px;color:#ffd9a8;
@@ -47,13 +67,13 @@ footer{font-size:12px;letter-spacing:.26em;color:#e0a878}
 `;
 
   const body = `
-<div class="night"><div class="stage">
+<div class="night ${themeClass(data.palette)}"><div class="stage">
   <div class="lanterns"><span></span><span></span><span></span></div>
   <p class="eyebrow">${esc(data.eyebrow)}</p>
   <h1>${esc(data.title)}</h1>
   <p class="subtitle">${esc(data.subtitle)}</p>
   <div class="cover">${imageSlot(data.cover, { alt: '元宵灯会', tone: 'red', ratio: '21 / 10' })}</div>
-  <div class="riddle">${textLines(data.riddle)}</div>
+  <div class="riddle">${textList(data.riddles, { className: 'riddle-list' })}</div>
   <div class="body">${textLines(data.body)}</div>
   <div class="when"><span>${esc(data.time)}</span><span>${esc(data.place)}</span></div>
   <footer>${esc(data.footer)}</footer>

@@ -1,4 +1,4 @@
-import { esc, textLines, imageSlot, page, SERIF, IMAGE_CSS } from './shared.js';
+import { esc, textLines, imageSlot, quoteBlock, themeClass, page, SERIF, IMAGE_CSS, QUOTE_CSS } from './shared.js';
 
 const fields = [
   { id: 'eyebrow', label: '眉题', type: 'text', default: '语文课堂 · 古诗词鉴赏' },
@@ -7,11 +7,20 @@ const fields = [
   { id: 'poem', label: '诗文', type: 'text', default: '床前明月光，疑是地上霜。\n举头望明月，低头思故乡。' },
   { id: 'cover', label: '配图', type: 'image', default: '' },
   { id: 'note', label: '赏析', type: 'text', default: '二十字写尽旅夜思乡，月光是全诗唯一的动词。' },
+  { id: 'quote', label: '名句', type: 'quote', default: { text: '举头望明月，低头思故乡。', cite: '《静夜思》' } },
+  {
+    id: 'theme',
+    label: '纸色',
+    type: 'theme',
+    default: 'paper',
+    options: [{ value: 'paper', label: '宣纸' }, { value: 'moon', label: '月白' }, { value: 'ink', label: '墨黑' }],
+  },
 ];
 
 function render(data) {
   const css = `
 ${IMAGE_CSS}
+${QUOTE_CSS}
 .paper{min-height:100vh;background:#f6f1e6;color:#2a2622;padding:72px 24px 64px;
   background-image:radial-gradient(circle at 18% 12%, rgba(60,50,40,.05), transparent 42%),
   radial-gradient(circle at 82% 78%, rgba(60,50,40,.06), transparent 46%)}
@@ -30,11 +39,21 @@ h1{font-family:${SERIF};font-size:clamp(32px,7vw,54px);font-weight:500;letter-sp
 .note{margin:30px 0 0;padding-top:22px;border-top:1px dashed rgba(60,50,40,.25);
   font-size:14.5px;line-height:1.95;color:#5d5346;text-align:justify}
 .note p{margin:0 0 10px;text-indent:2em}
+.theme-moon{background:#eef2f9}
+.theme-moon .sheet{background:#fbfdff;box-shadow:0 18px 48px rgba(40,60,90,.14)}
+.theme-ink{background:#141412;color:#e9e4d8}
+.theme-ink .sheet{background:#1d1c19;box-shadow:0 18px 48px rgba(0,0,0,.55)}
+.theme-ink h1{color:#f4efe2}
+.theme-ink .eyebrow,.theme-ink .author{color:#a9a08d}
+.theme-ink .poem{color:#e6e0d2}
+.theme-ink .rule{background:linear-gradient(90deg,rgba(233,228,216,.4),transparent)}
+.theme-ink .cover{background:#26241f;border-color:rgba(233,228,216,.18)}
+.theme-ink .note{color:#bdb5a3;border-top-color:rgba(233,228,216,.25)}
 @media (max-width:640px){.sheet{padding:40px 22px 34px}.seal{right:20px;top:20px;width:46px;height:46px;font-size:11px}}
 `;
 
   const body = `
-<div class="paper"><div class="sheet">
+<div class="paper ${themeClass(data.theme)}"><div class="sheet">
   <div class="seal">墨<br>韵</div>
   <p class="eyebrow">${esc(data.eyebrow)}</p>
   <h1>${esc(data.title)}</h1>
@@ -43,6 +62,7 @@ h1{font-family:${SERIF};font-size:clamp(32px,7vw,54px);font-weight:500;letter-sp
   <div class="poem">${textLines(data.poem)}</div>
   <div class="cover">${imageSlot(data.cover, { alt: '诗词配图', tone: 'cloud', ratio: '16 / 9' })}</div>
   <div class="note">${textLines(data.note)}</div>
+  ${quoteBlock(data.quote)}
 </div></div>`;
 
   return page({ title: data.title || '水墨诗词', fontStack: SERIF, css, body });

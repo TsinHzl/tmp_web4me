@@ -59,6 +59,51 @@ async function main() {
     }
   }
 
+  // 每个字段都必须真正参与渲染：给字段换哨兵值，断言它出现在输出里。
+  for (const mod of map.values()) {
+    const base = defaultsOf(mod);
+    const baseHtml = mod.render(base);
+    for (const field of mod.fields) {
+      const probe = `ZQ${field.id}QZ`;
+      if (field.type === 'image') {
+        const html = mod.render({ ...base, [field.id]: 'data:image/png;base64,AAA' });
+        const before = (baseHtml.match(/<img /g) ?? []).length;
+        const after = (html.match(/<img /g) ?? []).length;
+        if (after <= before) throw new Error(`模板 ${mod.id} 的图片字段未参与渲染：${field.id}`);
+        continue;
+      }
+      if (field.type === 'image-list') {
+        const html = mod.render({ ...base, [field.id]: ['data:image/png;base64,AAA'] });
+        if (!/<figure class="gallery-item">/.test(html)) {
+          throw new Error(`模板 ${mod.id} 的图库字段未参与渲染：${field.id}`);
+        }
+        continue;
+      }
+      if (field.type === 'theme') {
+        const other = field.options.map((option) => option.value).find((value) => value !== field.default);
+        const html = mod.render({ ...base, [field.id]: other });
+        if (!html.includes(`theme-${other}`)) {
+          throw new Error(`模板 ${mod.id} 的配色字段未参与渲染：${field.id}`);
+        }
+        continue;
+      }
+
+      let html;
+      if (field.type === 'list') {
+        html = mod.render({ ...base, [field.id]: [probe] });
+      } else if (field.type === 'stats') {
+        html = mod.render({ ...base, [field.id]: [{ value: probe, label: '说明' }] });
+      } else if (field.type === 'quote') {
+        html = mod.render({ ...base, [field.id]: { text: probe, cite: '出处' } });
+      } else {
+        html = mod.render({ ...base, [field.id]: probe });
+      }
+      if (!html.includes(probe)) {
+        throw new Error(`模板 ${mod.id} 的 ${field.type} 字段未参与渲染：${field.id}`);
+      }
+    }
+  }
+
   const withImages = manifest.filter((item) => /data:image\//.test(item.thumb));
   if (withImages.length > 0) {
     throw new Error(`以下模板在默认状态下不应包含真实图片：${withImages.map((i) => i.id).join(', ')}`);

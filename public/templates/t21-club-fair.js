@@ -1,4 +1,7 @@
-import { esc, textLines, imageSlot, imageList, pageNav, page, SANS, IMAGE_CSS, PAGE_CSS } from './shared.js';
+import {
+  esc, textLines, imageSlot, imageList, pageNav, statGrid, page,
+  SANS, IMAGE_CSS, PAGE_CSS, STAT_CSS,
+} from './shared.js';
 
 const fields = [
   { id: 'siteTitle', label: '站点名称', type: 'text', default: '社团招新 · 本学期' },
@@ -6,6 +9,16 @@ const fields = [
   { id: 'homeLead', label: '首页 · 导语', type: 'text', default: '二十六个社团，都在体育馆等一个下午。' },
   { id: 'homeCover', label: '首页 · 主图', type: 'image', default: '' },
   { id: 'homeTime', label: '首页 · 时间地点', type: 'text', default: '9 月 12 日 15:30 · 体育馆' },
+  {
+    id: 'stats',
+    label: '首页 · 数据看板',
+    type: 'stats',
+    default: [
+      { value: '26', label: '个社团' },
+      { value: '2', label: '每人限报' },
+      { value: '1', label: '个下午' },
+    ],
+  },
   { id: 'listTitle', label: '社团名单 · 标题', type: 'text', default: '社团名单' },
   { id: 'listIntro', label: '社团名单 · 导语', type: 'text', default: '下面每个方块都可以换成社团自己的照片。' },
   { id: 'clubGallery', label: '社团名单 · 图库', type: 'image-list', default: [], max: 12 },
@@ -18,6 +31,7 @@ function render(data) {
   const css = `
 ${IMAGE_CSS}
 ${PAGE_CSS}
+${STAT_CSS}
 body{background:#fdf6ec;color:#1b1a24;font-family:${SANS}}
 .site{max-width:920px;margin:0 auto;padding:0 22px 72px}
 .site-nav{background:rgba(27,26,36,.9)}
@@ -54,6 +68,7 @@ ${pageNav([['p-home', '首页'], ['p-1', '社团名单'], ['p-2', '报名']])}
     <div class="memphis"><span></span><span></span><span></span></div>
     <p class="badge">${esc(data.homeTime)}</p>
     <div class="cover">${imageSlot(data.homeCover, { alt: '招新现场', tone: 'cloud', ratio: '21 / 10' })}</div>
+    ${statGrid(data.stats)}
   </section>
 
   <section class="page" id="p-1">

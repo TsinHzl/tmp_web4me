@@ -1,4 +1,4 @@
-import { esc, textLines, imageSlot, page, SANS, IMAGE_CSS } from './shared.js';
+import { esc, textLines, imageSlot, statGrid, textList, page, SANS, IMAGE_CSS, STAT_CSS, LIST_CSS } from './shared.js';
 
 const fields = [
   { id: 'eyebrow', label: '眉题', type: 'text', default: '零废弃校园 · 行动第 3 年' },
@@ -6,14 +6,30 @@ const fields = [
   { id: 'subtitle', label: '副标题', type: 'text', default: '一个班级一周产生的不可回收垃圾，装不满一个纸箱' },
   { id: 'cover', label: '活动照片', type: 'image', default: '' },
   { id: 'body', label: '正文', type: 'text', default: '从食堂自带餐盒开始，到教室的废纸回收箱，一年下来垃圾总量下降了六成。' },
-  { id: 'steps', label: '做得到的五件事', type: 'text', default: '自带水杯，不买瓶装水\n打印纸双面用\n旧校服捐给回收箱\n食堂按需打饭\n快递纸箱拆平回收' },
-  { id: 'data', label: '数据', type: 'text', default: '↓62%　一年垃圾总量\n1.8 吨　累计回收废纸\n24 个　班级回收点' },
+  {
+    id: 'steps',
+    label: '做得到的五件事',
+    type: 'list',
+    default: ['自带水杯，不买瓶装水', '打印纸双面用', '旧校服捐给回收箱', '食堂按需打饭', '快递纸箱拆平回收'],
+  },
+  {
+    id: 'stats',
+    label: '数据',
+    type: 'stats',
+    default: [
+      { value: '↓62%', label: '一年垃圾总量' },
+      { value: '1.8 吨', label: '累计回收废纸' },
+      { value: '24 个', label: '班级回收点' },
+    ],
+  },
   { id: 'footer', label: '落款', type: 'text', default: '环保社 · 零废弃小组' },
 ];
 
 function render(data) {
   const css = `
 ${IMAGE_CSS}
+${STAT_CSS}
+${LIST_CSS}
 .eco{min-height:100vh;background:#f4f1e6;color:#28321f;padding:64px 24px 60px;
   background-image:repeating-linear-gradient(0deg, rgba(120,130,80,.05) 0 1px, transparent 1px 24px)}
 .wrap{max-width:720px;margin:0 auto;padding:40px 34px 32px;background:#fbf9f0;
@@ -30,10 +46,11 @@ h1{font-size:clamp(32px,7.4vw,54px);font-weight:800;line-height:1.04;letter-spac
 .body{font-size:15.5px;line-height:2.05;color:#38472a;text-align:justify}
 .body p{margin:0 0 12px;text-indent:2em}
 .steps{margin:26px 0 0;padding:20px 22px;background:#f1f5e6;border-left:3px solid #6f8248}
-.steps pre{margin:0;font-family:${SANS};font-size:14px;line-height:2.1;color:#3f5028;white-space:pre-wrap}
-.data{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 0}
-.data pre{margin:0;padding:16px;border-radius:6px;background:#2f3d22;color:#e8f0d8;
-  font-family:${SANS};font-size:13px;line-height:1.9;white-space:pre-wrap}
+.steps-list{margin:0;gap:6px}
+.steps-list li{font-size:14px;line-height:2.1;color:#3f5028}
+.stat{border-radius:6px;background:#2f3d22;border-color:#2f3d22}
+.stat b{color:#e8f0d8}
+.stat span{color:#bccfa4;opacity:1}
 footer{margin-top:26px;font-size:12px;letter-spacing:.24em;color:#6f8248}
 @media (max-width:640px){.wrap{padding:28px 20px 24px}.data{grid-template-columns:1fr}}
 `;
@@ -46,8 +63,8 @@ footer{margin-top:26px;font-size:12px;letter-spacing:.24em;color:#6f8248}
   <div class="leaves"><span></span><span></span><span></span></div>
   <div class="cover">${imageSlot(data.cover, { alt: '环保活动', tone: 'jade', ratio: '21 / 10' })}</div>
   <div class="body">${textLines(data.body)}</div>
-  <div class="steps"><pre>${esc(data.steps)}</pre></div>
-  <div class="data"><pre>${esc(data.data)}</pre></div>
+  <div class="steps">${textList(data.steps, { className: 'steps-list' })}</div>
+  ${statGrid(data.stats)}
   <footer>${esc(data.footer)}</footer>
 </div></div>`;
 

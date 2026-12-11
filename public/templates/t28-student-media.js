@@ -1,4 +1,4 @@
-import { esc, textLines, imageSlot, page, SERIF, SANS, IMAGE_CSS } from './shared.js';
+import { esc, textLines, imageSlot, textList, page, SERIF, SANS, IMAGE_CSS, LIST_CSS } from './shared.js';
 
 const fields = [
   { id: 'masthead', label: '报头', type: 'text', default: '学生媒体中心' },
@@ -7,13 +7,19 @@ const fields = [
   { id: 'lead', label: '导语', type: 'text', default: '凌晨四点，后厨的第一盏灯亮了。我们跟着采购车，记录了这里最忙碌的五个小时。' },
   { id: 'cover', label: '头版照片', type: 'image', default: '' },
   { id: 'story', label: '正文', type: 'text', default: '所有食材在六点半前完成验收，蔬菜要过三道水，肉类分箱存放。厨师长说，这里最怕的不是检查，是剩下。' },
-  { id: 'column', label: '侧栏', type: 'text', default: '本期还有：\n· 图书馆延长开放时间\n· 校运会筹备进度\n· 学生议案答复' },
+  {
+    id: 'toc',
+    label: '侧栏 · 本期还有',
+    type: 'list',
+    default: ['图书馆延长开放时间', '校运会筹备进度', '学生议案答复'],
+  },
   { id: 'footer', label: '落款', type: 'text', default: '学生记者团 · 编辑部' },
 ];
 
 function render(data) {
   const css = `
 ${IMAGE_CSS}
+${LIST_CSS}
 .paper{min-height:100vh;background:#f2f0ea;color:#15140f;padding:44px 20px 56px}
 .sheet{max-width:840px;margin:0 auto;background:#fffefb;border:1px solid #15140f;padding:26px 28px 22px}
 .masthead{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:10px;
@@ -33,7 +39,8 @@ ${IMAGE_CSS}
 .body p{margin:0 0 12px;text-indent:2em}
 .side{padding-left:22px;border-left:1px solid #15140f}
 .side h2{font-size:12px;letter-spacing:.3em;margin:0 0 12px;color:#5c574c}
-.side pre{margin:0;font-family:${SANS};font-size:13px;line-height:1.95;color:#2b2822;white-space:pre-wrap}
+.side-list{margin:0;gap:6px}
+.side-list li{font-size:13px;line-height:1.95;color:#2b2822}
 footer{margin-top:22px;padding-top:12px;border-top:1px solid #15140f;display:flex;
   justify-content:space-between;font-size:11.5px;letter-spacing:.2em;color:#5c574c}
 @media (max-width:720px){.columns{grid-template-columns:1fr}.side{padding-left:0;border-left:0;
@@ -54,7 +61,7 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid #15140f;display:fle
     <div class="body">${textLines(data.story)}</div>
     <div class="side">
       <h2>本期内容</h2>
-      <pre>${esc(data.column)}</pre>
+      ${textList(data.toc, { className: 'side-list' })}
     </div>
   </div>
   <footer><span>${esc(data.footer)}</span><span>校园版</span></footer>

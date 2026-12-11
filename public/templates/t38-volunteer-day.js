@@ -1,11 +1,30 @@
-import { esc, textLines, imageSlot, imageList, pageNav, page, SANS, IMAGE_CSS, PAGE_CSS } from './shared.js';
+import {
+  esc, textLines, imageSlot, imageList, pageNav, statGrid, textList, page,
+  SANS, IMAGE_CSS, PAGE_CSS, STAT_CSS, LIST_CSS,
+} from './shared.js';
 
 const fields = [
   { id: 'siteTitle', label: '站点名称', type: 'text', default: '志愿服务日 · 春晖行动' },
   { id: 'homeTitle', label: '首页 · 主标题', type: 'text', default: '两小时能做什么' },
   { id: 'homeLead', label: '首页 · 导语', type: 'text', default: '这两个小时不属于考试、作业和屏幕。' },
   { id: 'homeCover', label: '首页 · 主图', type: 'image', default: '' },
-  { id: 'homeBody', label: '首页 · 正文', type: 'text', default: '今年有九个服务点：社区图书角、敬老院、流浪动物救助站、河道清洁……报名后按点集合。' },
+  { id: 'homeBody', label: '首页 · 正文', type: 'text', default: '今年有九个服务点，报名后按点集合，服务时长计入个人志愿档案。' },
+  {
+    id: 'stats',
+    label: '首页 · 数据看板',
+    type: 'stats',
+    default: [
+      { value: '9', label: '个服务点' },
+      { value: '2h', label: '单次时长' },
+      { value: '320', label: '参与人次' },
+    ],
+  },
+  {
+    id: 'services',
+    label: '服务点清单',
+    type: 'list',
+    default: ['社区图书角', '敬老院陪伴', '流浪动物救助站', '河道清洁', '旧书捐赠', '校园导览'],
+  },
   { id: 'listTitle', label: '服务点 · 标题', type: 'text', default: '九个服务点' },
   { id: 'listIntro', label: '服务点 · 导语', type: 'text', default: '把各个服务点的现场照片放进来，最多十二张。' },
   { id: 'listGallery', label: '服务点 · 图库', type: 'image-list', default: [], max: 12 },
@@ -18,6 +37,8 @@ function render(data) {
   const css = `
 ${IMAGE_CSS}
 ${PAGE_CSS}
+${STAT_CSS}
+${LIST_CSS}
 body{background:#fff8f1;color:#3a2016;font-family:${SANS}}
 .site{max-width:900px;margin:0 auto;padding:0 22px 72px;
   background:radial-gradient(circle at 92% 4%, rgba(255,150,80,.22), transparent 46%)}
@@ -49,12 +70,14 @@ ${pageNav([['p-home', '首页'], ['p-1', '服务点'], ['p-2', '报名']])}
     <div class="hands"><span></span><span></span><span></span></div>
     <div class="cover">${imageSlot(data.homeCover, { alt: '志愿服务', tone: 'gold', ratio: '21 / 10' })}</div>
     <div class="body">${textLines(data.homeBody)}</div>
+    ${statGrid(data.stats)}
   </section>
 
   <section class="page" id="p-1">
     <h2>${esc(data.listTitle)}</h2>
     <p class="lead">${esc(data.listIntro)}</p>
     ${imageList(data.listGallery, { alt: '服务点', tone: 'gold', ratio: '4 / 3', columns: 3 })}
+    ${textList(data.services)}
   </section>
 
   <section class="page" id="p-2">

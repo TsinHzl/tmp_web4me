@@ -1,4 +1,4 @@
-import { esc, textLines, imageSlot, page, SERIF, IMAGE_CSS } from './shared.js';
+import { esc, textLines, imageSlot, textList, page, SERIF, IMAGE_CSS, LIST_CSS } from './shared.js';
 
 const fields = [
   { id: 'eyebrow', label: '眉题', type: 'text', default: '图书馆 · 读书周' },
@@ -7,13 +7,19 @@ const fields = [
   { id: 'cover', label: '配图', type: 'image', default: '' },
   { id: 'book', label: '共读书目', type: 'text', default: '《城南旧事》· 林海音' },
   { id: 'body', label: '正文', type: 'text', default: '读书周不设读书笔记评比。唯一的任务是把书带到操场边，读二十分钟，然后告诉一个人你读到了什么。' },
-  { id: 'events', label: '活动安排', type: 'text', default: '周一　开架借阅延长至 19:00\n周三　午间朗读亭\n周五　旧书交换市集' },
+  {
+    id: 'events',
+    label: '活动安排',
+    type: 'list',
+    default: ['周一　开架借阅延长至 19:00', '周三　午间朗读亭', '周五　旧书交换市集'],
+  },
   { id: 'footer', label: '落款', type: 'text', default: '图书馆 · 语文学科组' },
 ];
 
 function render(data) {
   const css = `
 ${IMAGE_CSS}
+${LIST_CSS}
 .paper{min-height:100vh;background:#f4efe4;color:#332b20;padding:68px 24px 64px;
   background-image:repeating-linear-gradient(0deg, rgba(120,96,60,.045) 0 1px, transparent 1px 30px)}
 .sheet{max-width:700px;margin:0 auto;padding:44px 40px 38px;background:#fbf7ee;
@@ -30,7 +36,8 @@ h1{font-family:${SERIF};font-size:clamp(30px,6.8vw,50px);font-weight:500;letter-
 .body{font-size:15.5px;line-height:2.1;color:#3f3322;text-align:justify}
 .body p{margin:0 0 14px;text-indent:2em}
 .events{margin:28px 0 0;padding-top:22px;border-top:1px solid rgba(138,106,60,.3)}
-.events pre{margin:0;font-family:${SERIF};font-size:14.5px;line-height:2.15;color:#4f4029;white-space:pre-wrap}
+.events-list{margin:0;gap:6px}
+.events-list li{font-family:${SERIF};font-size:14.5px;line-height:2.15;color:#4f4029}
 footer{margin-top:28px;font-size:12px;letter-spacing:.26em;color:#9b7c4a}
 @media (max-width:640px){.sheet{padding:30px 20px 26px}}
 `;
@@ -43,7 +50,7 @@ footer{margin-top:28px;font-size:12px;letter-spacing:.26em;color:#9b7c4a}
   <div class="book"><p>${esc(data.book)}</p></div>
   <div class="cover">${imageSlot(data.cover, { alt: '读书周', tone: 'bronze', ratio: '16 / 10' })}</div>
   <div class="body">${textLines(data.body)}</div>
-  <div class="events"><pre>${esc(data.events)}</pre></div>
+  <div class="events">${textList(data.events, { className: 'events-list' })}</div>
   <footer>${esc(data.footer)}</footer>
 </div></div>`;
 

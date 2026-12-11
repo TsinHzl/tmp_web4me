@@ -32,7 +32,7 @@ export function imageSlot(src, { alt = '', className = 'img-slot', tone = 'bronz
   if (typeof src === 'string' && src.startsWith('data:image/')) {
     return `<img class="${className}" src="${esc(src)}" alt="${esc(alt)}" style="aspect-ratio:${ratio}">`;
   }
-  return `<div class="${className} ph-${tone}" style="aspect-ratio:${ratio}" role="img" aria-label="${esc(alt) || '图片占位'}"><span>点击右侧字段上传图片</span></div>`;
+  return `<div class="${className} ph-${tone}" style="aspect-ratio:${ratio}" role="img" aria-label="${esc(alt) || '图片占位'}"><span>点击左侧字段上传图片</span></div>`;
 }
 
 export function fieldDefault(fields, id) {
@@ -41,14 +41,14 @@ export function fieldDefault(fields, id) {
 
 /**
  * 图库：接收 data URL 数组，输出等宽网格。空数组时给出一个占位格，
- * 提示学生去右侧添加图片；有图时按添加顺序排列。
+ * 提示学生去左侧添加图片；有图时按添加顺序排列。
  */
 export function imageList(sources, { alt = '', className = 'gallery', tone = 'bronze', ratio = '4 / 3', columns = 3 } = {}) {
   const list = Array.isArray(sources) ? sources.filter((src) => typeof src === 'string' && src.startsWith('data:image/')) : [];
   const items = list
     .map((src, index) => `<figure class="${className}-item">${imageSlot(src, { alt: `${alt} ${index + 1}`, className: 'img-slot', tone, ratio })}</figure>`)
     .join('');
-  const placeholder = `<div class="${className}-empty"><span>还没有图片，在右侧点「添加图片」</span></div>`;
+  const placeholder = `<div class="${className}-empty"><span>还没有图片，在左侧点「添加图片」</span></div>`;
   return `<div class="${className}" style="--gallery-columns:${columns}">${items || placeholder}</div>`;
 }
 

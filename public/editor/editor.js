@@ -67,6 +67,62 @@ function scheduleRender() {
   renderTimer = setTimeout(renderPreview, 120);
 }
 
+/**
+ * 预览里的图片槽位可直接点击上传。模板渲染结果不带字段信息，
+ * 这里先用带字段 id 的哨兵值渲染一遍，按文档顺序记下每个槽位对应的字段，
+ * 再把点击转发给左侧表单里的文件选择框。模板与导出文件都不含这段逻辑。
+ */
+const SLOT_SENTINEL = 'data:image/gif';
+let slotFields = null;
+
+function computeSlotFields() {
+  const probe = {};
+  for (const field of template.fields) {
+    if (field.type === 'image') probe[field.id] = `${SLOT_SENTINEL}#${field.id}`;
+    else if (field.type === 'image-list') probe[field.id] = [`${SLOT_SENTINEL}#${field.id}`];
+  }
+  const doc = new DOMParser().parseFromString(template.render({ ...defaults(), ...probe }), 'text/html');
+  const fieldOf = (img) => img.getAttribute('src').split('#')[1] ?? '';
+  return {
+    images: [...doc.querySelectorAll('.img-slot')]
+      .filter((slot) => !slot.closest('.gallery-item'))
+      .map(fieldOf),
+    galleries: [...doc.querySelectorAll('.gallery-item .img-slot')].map(fieldOf),
+  };
+}
+
+function bindSlotClicks() {
+  const doc = els.preview.contentDocument;
+  if (!doc) return;
+  slotFields ??= computeSlotFields();
+
+  const style = doc.createElement('style');
+  style.textContent = '[data-pick]{cursor:pointer}';
+  doc.head.append(style);
+
+  const pick = (slot, fieldId) => {
+    const open = () => document.getElementById(`f-${fieldId}`)?.click();
+    slot.setAttribute('data-pick', '');
+    slot.setAttribute('tabindex', '0');
+    slot.setAttribute('title', '点击上传图片');
+    slot.addEventListener('click', open);
+    slot.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        open();
+      }
+    });
+  };
+
+  const images = [...doc.querySelectorAll('.img-slot')].filter((slot) => !slot.closest('.gallery-item'));
+  images.forEach((slot, index) => {
+    if (slotFields.images[index]) pick(slot, slotFields.images[index]);
+  });
+  [...doc.querySelectorAll('.gallery-empty')].forEach((slot, index) => {
+    if (slotFields.galleries[index]) pick(slot, slotFields.galleries[index]);
+  });
+}
+
 const FIELD_TYPE_LABELS = {
   text: '文字',
   image: '图片',
@@ -524,6 +580,8 @@ function init() {
   renderPreview();
   els.main.hidden = false;
 }
+
+els.preview.addEventListener('load', bindSlotClicks);
 
 els.reset.addEventListener('click', () => {
   state.data = defaults();
